@@ -153,7 +153,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function generate() {
     current = { hook: pick(HOOKS), twist: pick(TWISTS) };
     stage.innerHTML =
-      '<div class="result-line"><span class="rk">The hook</span><span class="rv big" style="font-size:clamp(19px,3vw,26px);">' + esc(current.hook) + ".</span></div>" +
+      '<div class="result-line"><span class="rk">The hook</span><span class="rv big big--hook">' + esc(current.hook) + ".</span></div>" +
       '<div class="result-line"><span class="rk">The twist</span><span class="rv">But ' + esc(current.twist) + ".</span></div>";
   }
   function asText(h) {
@@ -165,6 +165,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // ---------- kept list ----------
   var kept = loadKept();
+  var keptCount = document.getElementById("kept-count");
+  var keepResetTimer = null;
   function loadKept() {
     try {
       var k = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
@@ -175,6 +177,7 @@ document.addEventListener("DOMContentLoaded", function () {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(kept)); } catch (e) {}
   }
   function renderKept() {
+    if (keptCount) keptCount.textContent = kept.length ? "(" + kept.length + ")" : "";
     if (!kept.length) {
       keptList.innerHTML = '<div class="empty-note">Nothing kept yet. Keep the ones that itch — one of them is next session.</div>';
       return;
@@ -185,13 +188,23 @@ document.addEventListener("DOMContentLoaded", function () {
         '<button type="button" class="k-btn x" data-del="' + i + '" aria-label="Remove ' + esc(x.slice(0, 40)) + '" title="Remove">&times;</button></div>';
     }).join("");
   }
+  function flashKeep(msg, ok) {
+    clearTimeout(keepResetTimer);
+    keepBtn.textContent = msg;
+    keepBtn.classList.toggle("copied", !!ok);
+    keepResetTimer = setTimeout(function () {
+      keepBtn.classList.remove("copied");
+      keepBtn.textContent = "Keep this one";
+    }, 1800);
+  }
   keepBtn.addEventListener("click", function () {
     if (!current) return;
     var text = asText(current);
-    if (kept.indexOf(text) > -1) return;
+    if (kept.indexOf(text) > -1) { flashKeep("Already kept", false); return; }
     kept.unshift(text);
     if (kept.length > MAX_KEPT) kept.length = MAX_KEPT;
     saveKept(); renderKept();
+    flashKeep("Kept ✓", true);
   });
   keptList.addEventListener("click", function (e) {
     var c = e.target.closest("[data-copy]");

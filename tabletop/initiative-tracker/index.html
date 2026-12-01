@@ -214,7 +214,7 @@ d.setAttribute('data-theme',t)})();
 <link rel="apple-touch-icon" href="/assets/favicons/favicon-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/css/tool-bridge.css?v=a93e6e1806">
-<link rel="stylesheet" href="/css/pages/tabletop-tool.css?v=5ca22a43cf">
+<link rel="stylesheet" href="/css/pages/tabletop-tool.css?v=1875c154cc">
 <link rel="stylesheet" href="/css/pages/initiative-tracker.css?v=c979b8b1ae">
 </head>
 <body>
@@ -258,8 +258,8 @@ d.setAttribute('data-theme',t)})();
     </header>
 
     <!-- ADD COMBATANTS -->
-    <div class="jsw-tool__panel">
-      <div class="role"><span class="jsw-num">1</span>. Add combatants</div>
+    <details id="add-drawer" class="jsw-tool__panel collapse-panel no-print" open>
+      <summary><span><span class="jsw-num">1</span>. Add combatants</span></summary>
       <div class="add-grid">
         <div class="jsw-field ag-name">
           <label for="c-name">Name</label>
@@ -284,19 +284,25 @@ d.setAttribute('data-theme',t)})();
         <button type="button" id="add-combatant" class="jsw-btn">+ Add</button>
       </div>
       <p class="add-hint">Enter adds too. Same name twice? It auto-numbers — Goblin, Goblin <span class="jsw-num">2</span>, Goblin <span class="jsw-num">3</span>.</p>
-    </div>
+    </details>
 
     <!-- TRACKER -->
     <div class="jsw-tool__panel">
+      <div id="sticky-turn-bar" class="sticky-live-bar no-print" role="region" aria-label="Active combatant">
+        <span id="sticky-turn-text" class="sticky-live-bar__text">Round 1 &middot; Mira</span>
+        <button type="button" id="sticky-next-turn" class="jsw-btn">Next &rarr;</button>
+      </div>
+
       <div class="jsw-result" role="status" aria-live="polite">
         <span class="jsw-label" id="round-label">Round <span class="jsw-num">1</span></span>
         <span class="jsw-result__value jsw-result__value--text" id="current-name">Add combatants to start</span>
         <span class="jsw-result__detail" id="on-deck"></span>
       </div>
 
-      <div class="turn-controls">
+      <div class="turn-controls no-print">
         <button type="button" class="jsw-btn" id="next-turn">Next turn &rarr;</button>
         <button type="button" class="jsw-btn jsw-btn--ghost" id="prev-turn">&larr; Back</button>
+        <button type="button" class="jsw-btn jsw-btn--ghost" id="copy-encounter">Copy encounter</button>
         <span class="tc-spacer"></span>
         <button type="button" class="jsw-btn jsw-btn--danger" id="reset-encounter" title="Back to round 1, turn 1 — keeps combatants">Reset rounds</button>
         <button type="button" class="jsw-btn jsw-btn--danger" id="clear-encounter" title="Remove every combatant">Clear all</button>
@@ -304,8 +310,8 @@ d.setAttribute('data-theme',t)})();
 
       <div class="role">Turn order</div>
       <div id="combatant-list" class="jsw-results"></div>
-      <p class="note" id="example-note" hidden>Example loaded: two heroes against two bandits and a wolf. Press Next turn to watch it run; add your own to replace it, or Clear all to start empty.</p>
-      <p class="note">Ties keep the order you added them in — nudge with a decimal (<span class="jsw-num">15.5</span> beats <span class="jsw-num">15</span>) if your table rules differently. Everything here stays on this device.</p>
+      <p class="note no-print" id="example-note" hidden>Example loaded: two heroes against two bandits and a wolf. Press Next turn to watch it run; add your own to replace it, or Clear all to start empty.</p>
+      <p class="note no-print">Ties keep the order you added them in — nudge with a decimal (<span class="jsw-num">15.5</span> beats <span class="jsw-num">15</span>) if your table rules differently. Your encounter stays on this device.</p>
       <a class="xlink" href="/tabletop/dice-roller/">
         Need to roll initiative first? Open the dice roller &rarr;
       </a>
@@ -313,6 +319,20 @@ d.setAttribute('data-theme',t)})();
       <a class="xlink" href="/tabletop/session-notes/">
         Fight's over? Log what happened in the session notes &rarr;
       </a>
+    </div>
+
+    <div id="undo-toast" class="undo-toast" role="status" aria-live="polite" hidden>
+      <span id="undo-toast-msg"></span>
+      <button type="button" id="undo-toast-btn" class="jsw-btn">Undo</button>
+    </div>
+
+    <div class="jsw-tool__panel jsw-book-bridge">
+      <div class="jsw-book-bridge__copy">
+        <span class="jsw-kicker">Between sessions &middot; Free Chapter One</span>
+        <h2>Overlayed Echoes</h2>
+        <p>Built by J.S. Warden &mdash; a dark LitRPG about five friends whose tabletop campaign turns physically real. Read Chapter One free (also on Kindle Unlimited).</p>
+      </div>
+      <a class="jsw-btn jsw-btn--ghost" href="/books/overlayed-echoes-preview/">Read Chapter One free &rarr;</a>
     </div>
 
   <!-- AT A GLANCE (P2-c) -->
@@ -449,6 +469,11 @@ d.setAttribute('data-theme',t)})();
         <div class="lbl"><h3>Books by J.S. Warden</h3><p>Ebonspire Chronicles and Overlayed Echoes</p></div>
         <code>&rarr;</code>
       </a>
+      <a class="glass-lite anatomy-row" href="/books/overlayed-echoes-preview/">
+        <div class="ix">CH1</div>
+        <div class="lbl"><h3>Read Overlayed Echoes &mdash; Chapter One</h3><p>A dark LitRPG where a tabletop campaign turns real (free preview, also on Kindle Unlimited)</p></div>
+        <code>&rarr;</code>
+      </a>
     </div>
   </section>
 
@@ -494,7 +519,7 @@ d.setAttribute('data-theme',t)})();
   </div>
 </footer>
 
-  <script src="script.js?v=6e3a2cf31c" defer></script>
+  <script src="script.js?v=19a2108c5d" defer></script>
   <script src="../kinetic.js?v=ffe4b73997" defer></script>
   <script src="/js/ga4-events.js?v=c398073a2c" defer></script>
   <script src="/js/migrate-import.js?v=3bf55fbeb9" defer></script>

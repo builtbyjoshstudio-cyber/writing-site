@@ -29,7 +29,7 @@
    ========================================================= */
 (function () {
   'use strict';
-  var CACHE_VERSION = '3aef568b5b82';
+  var CACHE_VERSION = 'c19fbc4572db';
   var PAGES = 'jsw-pages-' + CACHE_VERSION;
   var ASSETS = 'jsw-assets-' + CACHE_VERSION;
 
@@ -73,8 +73,8 @@
       "/css/studio/tools.css?v=76acb59400",
       "/tabletop/character-name-generator/styles.css?v=6d2448c243",
       "/css/tool-bridge.css?v=a93e6e1806",
-      "/css/pages/tabletop-tool.css?v=5ca22a43cf",
-      "/css/pages/kept-generators.css?v=167de77a54",
+      "/css/pages/tabletop-tool.css?v=1875c154cc",
+      "/css/pages/kept-generators.css?v=59686d21cc",
       "/tabletop/character-name-generator/script.js?v=9ba96f1b7a",
       "/js/migrate-import.js?v=3bf55fbeb9",
       "/tabletop/dice-roller/styles.css?v=2c4cc1a9da",
@@ -82,25 +82,25 @@
       "/tabletop/dice-roller/script.js?v=2449d65caa",
       "/tabletop/initiative-tracker/styles.css?v=c9bb3dac43",
       "/css/pages/initiative-tracker.css?v=c979b8b1ae",
-      "/tabletop/initiative-tracker/script.js?v=6e3a2cf31c",
+      "/tabletop/initiative-tracker/script.js?v=19a2108c5d",
       "/tabletop/loot-generator/styles.css?v=714b7232e1",
-      "/tabletop/loot-generator/script.js?v=3f2ce13dd6",
+      "/tabletop/loot-generator/script.js?v=914523e7e4",
       "/tabletop/npc-generator/styles.css?v=f3c5e385d4",
-      "/css/pages/npc-generator.css?v=ea37473c8d",
-      "/tabletop/npc-generator/script.js?v=a98c02d35f",
+      "/css/pages/npc-generator.css?v=61312fdbf0",
+      "/tabletop/npc-generator/script.js?v=9a115e4b77",
       "/tabletop/plot-hook-generator/styles.css?v=b79465d71e",
-      "/tabletop/plot-hook-generator/script.js?v=060517c1ee",
+      "/tabletop/plot-hook-generator/script.js?v=a3f3d64214",
       "/tabletop/random-table-roller/styles.css?v=d155c59415",
       "/css/pages/random-table-roller.css?v=d440bcbbba",
-      "/tabletop/random-table-roller/script.js?v=94c3f639cd",
+      "/tabletop/random-table-roller/script.js?v=aef419a4eb",
       "/tabletop/session-notes/styles.css?v=487762b0eb",
       "/css/pages/session-notes.css?v=f9846352a7",
-      "/tabletop/session-notes/script.js?v=89aabc4b1d",
+      "/tabletop/session-notes/script.js?v=59747ee9fc",
       "/tabletop/tavern-generator/styles.css?v=4aa95e3153",
-      "/tabletop/tavern-generator/script.js?v=a6cf037afe",
+      "/tabletop/tavern-generator/script.js?v=1596e50ea8",
       "/tabletop/wargame-score-tracker/styles.css?v=6abeeeafb3",
       "/css/pages/wargame-score-tracker.css?v=553832962d",
-      "/tabletop/wargame-score-tracker/script.js?v=3212c86ed8",
+      "/tabletop/wargame-score-tracker/script.js?v=37a8577f12",
       "/fonts/cormorant-garamond/cormorant-garamond-latin-500-normal.woff2",
       "/fonts/cormorant-garamond/cormorant-garamond-latin-500-italic.woff2",
       "/fonts/cormorant-garamond/cormorant-garamond-latin-700-normal.woff2",

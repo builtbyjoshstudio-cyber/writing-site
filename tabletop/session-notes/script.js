@@ -50,6 +50,18 @@ document.addEventListener("DOMContentLoaded", function () {
   var lootAddBtn = document.getElementById("loot-add");
   var lootList   = document.getElementById("loot-list");
 
+  var copyMdBtn      = document.getElementById("copy-md-btn");
+  var printNotesBtn  = document.getElementById("print-notes-btn");
+  var loadSampleBtn  = document.getElementById("load-sample-campaign");
+  var jumpSessCount  = document.getElementById("jump-sess-count");
+  var jumpNpcCount   = document.getElementById("jump-npc-count");
+  var jumpLootCount  = document.getElementById("jump-loot-count");
+  var undoToast      = document.getElementById("undo-toast");
+  var undoToastMsg   = document.getElementById("undo-toast-msg");
+  var undoToastBtn   = document.getElementById("undo-toast-btn");
+  var lastRemovedRow = null;
+  var undoRowTimer   = null;
+
   // ---------- helpers ----------
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (ch) {
@@ -172,9 +184,8 @@ document.addEventListener("DOMContentLoaded", function () {
     save(); renderAll();
   });
 
-  // ---------- markdown export ----------
-  exportBtn.addEventListener("click", function () {
-    var c = activeCamp();
+  // ---------- markdown export & copy ----------
+  function buildMarkdown(c) {
     var lines = ["# " + c.name, ""];
     lines.push("## Sessions", "");
     if (!c.sessions.length) lines.push("_No session entries yet._", "");
@@ -192,8 +203,12 @@ document.addEventListener("DOMContentLoaded", function () {
       lines.push("- [" + (l.done ? "x" : " ") + "] " + l.text);
     });
     lines.push("");
+    return lines.join("\n");
+  }
 
-    var blob = new Blob([lines.join("\n")], { type: "text/markdown" });
+  exportBtn.addEventListener("click", function () {
+    var c = activeCamp();
+    var blob = new Blob([buildMarkdown(c)], { type: "text/markdown" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = (c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "campaign") + "-notes.md";
@@ -202,6 +217,43 @@ document.addEventListener("DOMContentLoaded", function () {
     document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   });
+
+  function flashCopyMd() {
+    if (!copyMdBtn) return;
+    copyMdBtn.textContent = "Copied ✓";
+    copyMdBtn.classList.add("copied");
+    setTimeout(function () {
+      copyMdBtn.textContent = "Copy Markdown";
+      copyMdBtn.classList.remove("copied");
+    }, 1800);
+  }
+  function fallbackCopyMd(text) {
+    var ta = document.createElement("textarea");
+    var ok = false;
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (copyMdBtn) copyMdBtn.focus();
+    if (ok) flashCopyMd();
+  }
+  if (copyMdBtn) {
+    copyMdBtn.addEventListener("click", function () {
+      var text = buildMarkdown(activeCamp());
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(flashCopyMd, function () { fallbackCopyMd(text); });
+      } else {
+        fallbackCopyMd(text);
+      }
+    });
+  }
+  if (printNotesBtn) {
+    printNotesBtn.addEventListener("click", function () { window.print(); });
+  }
 
   // ---------- JSON backup / restore (whole journal, never leaves the device) ----------
   function plural(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
@@ -281,10 +333,31 @@ document.addEventListener("DOMContentLoaded", function () {
     var c = activeCamp();
     if (c.sessions.length >= MAX_SESSIONS) return;
     c.sessions.unshift({ id: uid("s"), date: todayLocal(), text: "" });
-    save(); renderSessions();
+    save(); renderSessions(); syncMeta();
     var ta = sessList.querySelector("textarea");
     if (ta) ta.focus();
   });
+
+  if (loadSampleBtn) {
+    loadSampleBtn.addEventListener("click", function () {
+      var c = activeCamp();
+      if (c.sessions.length || c.npcs.length || c.loot.length) return;
+      c.sessions.push({
+        id: uid("s"),
+        date: todayLocal(),
+        text: "Met Constable Vey at the Brass Lantern. Confirmed three smugglers vanished beneath Pier 4 during high tide."
+      });
+      c.npcs.push(
+        { id: uid("n"), name: "Constable Vey", note: "Harbor watch officer; owes the party two silver" },
+        { id: uid("n"), name: "Mirelle of Pier 4", note: "Lantern-maker who refuses to name her supplier" }
+      );
+      c.loot.push(
+        { id: uid("l"), text: "Brass signet key (unidentified crest)", done: false },
+        { id: uid("l"), text: "Check manifest ledger before midnight tide", done: false }
+      );
+      save(); renderAll();
+    });
+  }
 
   function sessionById(id) {
     var c = activeCamp();
@@ -338,6 +411,28 @@ document.addEventListener("DOMContentLoaded", function () {
     }).join("");
   }
 
+  function hideRowUndoToast() {
+    if (undoToast) undoToast.hidden = true;
+    clearTimeout(undoRowTimer);
+    undoRowTimer = null;
+    lastRemovedRow = null;
+  }
+
+  if (undoToastBtn) {
+    undoToastBtn.addEventListener("click", function () {
+      if (!lastRemovedRow) return;
+      var c = activeCamp();
+      var arr = lastRemovedRow.kind === "npc" ? c.npcs : c.loot;
+      var at = Math.min(lastRemovedRow.index, arr.length);
+      arr.splice(at, 0, lastRemovedRow.item);
+      hideRowUndoToast();
+      save();
+      renderNpcs();
+      renderLoot();
+      syncMeta();
+    });
+  }
+
   function addNpc() {
     var name = (npcNameIn.value || "").trim();
     if (!name) { npcNameIn.focus(); return; }
@@ -346,7 +441,7 @@ document.addEventListener("DOMContentLoaded", function () {
     c.npcs.unshift({ id: uid("n"), name: name.slice(0, MAX_NAME), note: (npcNoteIn.value || "").trim().slice(0, MAX_NOTE) });
     npcNameIn.value = ""; npcNoteIn.value = "";
     npcNameIn.focus();
-    save(); renderNpcs();
+    save(); renderNpcs(); syncMeta();
   }
   npcAddBtn.addEventListener("click", addNpc);
   [npcNameIn, npcNoteIn].forEach(function (el) {
@@ -359,10 +454,20 @@ document.addEventListener("DOMContentLoaded", function () {
     var t = e.target.closest('[data-act="nremove"]');
     if (!t) return;
     var c = activeCamp();
-    var hit = c.npcs.filter(function (n) { return n.id === t.getAttribute("data-id"); })[0];
-    if (!hit || !window.confirm("Remove " + (hit.name || "this NPC") + "?")) return;
-    c.npcs = c.npcs.filter(function (n) { return n.id !== t.getAttribute("data-id"); });
-    save(); renderNpcs();
+    var id = t.getAttribute("data-id");
+    var idx = -1;
+    for (var i = 0; i < c.npcs.length; i++) if (c.npcs[i].id === id) { idx = i; break; }
+    if (idx === -1) return;
+    var hit = c.npcs[idx];
+    c.npcs.splice(idx, 1);
+    save(); renderNpcs(); syncMeta();
+    if (undoToast && undoToastMsg) {
+      lastRemovedRow = { kind: "npc", index: idx, item: hit };
+      undoToastMsg.textContent = "Removed " + (hit.name || "NPC") + ".";
+      undoToast.hidden = false;
+      clearTimeout(undoRowTimer);
+      undoRowTimer = setTimeout(hideRowUndoToast, 6000);
+    }
   });
 
   // ---------- loot ----------
@@ -388,7 +493,7 @@ document.addEventListener("DOMContentLoaded", function () {
     c.loot.unshift({ id: uid("l"), text: text.slice(0, MAX_LOOT_TEXT), done: false });
     lootIn.value = "";
     lootIn.focus();
-    save(); renderLoot();
+    save(); renderLoot(); syncMeta();
   }
   lootAddBtn.addEventListener("click", addLoot);
   lootIn.addEventListener("keydown", function (e) {
@@ -410,11 +515,31 @@ document.addEventListener("DOMContentLoaded", function () {
     var t = e.target.closest('[data-act="lremove"]');
     if (!t) return;
     var c = activeCamp();
-    var hit = c.loot.filter(function (l) { return l.id === t.getAttribute("data-id"); })[0];
-    if (!hit || !window.confirm("Remove " + (hit.text || "this item") + "?")) return;
-    c.loot = c.loot.filter(function (l) { return l.id !== t.getAttribute("data-id"); });
-    save(); renderLoot();
+    var id = t.getAttribute("data-id");
+    var idx = -1;
+    for (var i = 0; i < c.loot.length; i++) if (c.loot[i].id === id) { idx = i; break; }
+    if (idx === -1) return;
+    var hit = c.loot[idx];
+    c.loot.splice(idx, 1);
+    save(); renderLoot(); syncMeta();
+    if (undoToast && undoToastMsg) {
+      lastRemovedRow = { kind: "loot", index: idx, item: hit };
+      undoToastMsg.textContent = "Removed item.";
+      undoToast.hidden = false;
+      clearTimeout(undoRowTimer);
+      undoRowTimer = setTimeout(hideRowUndoToast, 6000);
+    }
   });
+
+  function syncMeta() {
+    var c = activeCamp();
+    if (jumpSessCount) jumpSessCount.textContent = "(" + c.sessions.length + ")";
+    if (jumpNpcCount) jumpNpcCount.textContent = "(" + c.npcs.length + ")";
+    if (jumpLootCount) jumpLootCount.textContent = "(" + c.loot.length + ")";
+    if (loadSampleBtn) {
+      loadSampleBtn.hidden = !(c.sessions.length === 0 && c.npcs.length === 0 && c.loot.length === 0);
+    }
+  }
 
   // ---------- render all ----------
   function renderAll() {
@@ -422,6 +547,7 @@ document.addEventListener("DOMContentLoaded", function () {
     renderSessions();
     renderNpcs();
     renderLoot();
+    syncMeta();
   }
 
   // Another tab (e.g. the NPC generator's "Add to Session Notes") may write our key while

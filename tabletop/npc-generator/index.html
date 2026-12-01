@@ -205,8 +205,8 @@ d.setAttribute('data-theme',t)})();
 <link rel="apple-touch-icon" href="/assets/favicons/favicon-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/css/tool-bridge.css?v=a93e6e1806">
-<link rel="stylesheet" href="/css/pages/tabletop-tool.css?v=5ca22a43cf">
-<link rel="stylesheet" href="/css/pages/npc-generator.css?v=ea37473c8d">
+<link rel="stylesheet" href="/css/pages/tabletop-tool.css?v=1875c154cc">
+<link rel="stylesheet" href="/css/pages/npc-generator.css?v=61312fdbf0">
 </head>
 <body>
 <a class="jsw-skip" href="#main">Skip to content</a>
@@ -251,7 +251,7 @@ d.setAttribute('data-theme',t)})();
     <!-- GENERATE (the point of the tool — first, pre-rolled on load) -->
     <div class="jsw-tool__panel">
       <div class="role"><span class="jsw-num">1</span>. Generate an NPC</div>
-      <div class="gen-bar">
+      <div class="gen-bar no-print">
         <button type="button" id="generate" class="jsw-btn">Generate another</button>
       </div>
       <div class="jsw-gen" id="result-stage" role="status" aria-live="polite"></div>
@@ -259,16 +259,26 @@ d.setAttribute('data-theme',t)})();
         <button type="button" class="jsw-btn jsw-btn--ghost" id="copy-btn">Copy</button>
         <button type="button" class="jsw-btn jsw-btn--ghost" id="keep-btn">Keep this one</button>
         <button type="button" class="jsw-btn jsw-btn--ghost" id="send-notes" title="Adds this NPC's name and one-liner to your Session Notes NPC log">Add to Session Notes</button>
+        <a id="open-notes-inline" class="send-notes-link" href="/tabletop/session-notes/" hidden>Open Session Notes &rarr;</a>
       </div>
       <div class="kept-head">
-        <div class="role">Kept</div>
+        <div class="role">Kept <span id="kept-count" class="kept-count" aria-live="polite"></span></div>
         <button type="button" id="clear-kept" class="jsw-btn jsw-btn--small jsw-btn--danger">Clear</button>
       </div>
       <div id="kept-list" class="jsw-results"></div>
-      <p class="note">Everything is generated in your browser from original, invented content — nothing from any publisher, and your kept items stay on this device.</p>
+      <p class="note no-print">Everything is generated in your browser from original, invented content — nothing from any publisher, and your kept items stay on this device.</p>
       <a class="xlink" href="/tabletop/session-notes/">
         Open your session notes and NPC log &rarr;
       </a>
+    </div>
+
+    <div class="jsw-tool__panel jsw-book-bridge">
+      <div class="jsw-book-bridge__copy">
+        <span class="jsw-kicker">Between sessions &middot; Free Chapter One</span>
+        <h2>Ebonspire Chronicles</h2>
+        <p>Built by J.S. Warden &mdash; dark fantasy detective noir set in a vertical city carved into a dead volcano. Read Chapter One free, no signup.</p>
+      </div>
+      <a class="jsw-btn jsw-btn--ghost" href="/books/ebonspire-chronicles-preview/">Read Chapter One free &rarr;</a>
     </div>
 
   <!-- AT A GLANCE (P2-c) -->
@@ -390,6 +400,11 @@ d.setAttribute('data-theme',t)})();
         <div class="lbl"><h3>Books by J.S. Warden</h3><p>Ebonspire Chronicles and Overlayed Echoes</p></div>
         <code>&rarr;</code>
       </a>
+      <a class="glass-lite anatomy-row" href="/books/ebonspire-chronicles-preview/">
+        <div class="ix">CH1</div>
+        <div class="lbl"><h3>Read Ebonspire Chronicles &mdash; Chapter One</h3><p>Dark fantasy detective noir in a vertical volcano city (free preview, no signup)</p></div>
+        <code>&rarr;</code>
+      </a>
     </div>
   </section>
 
@@ -435,7 +450,7 @@ d.setAttribute('data-theme',t)})();
   </div>
 </footer>
 
-  <script src="script.js?v=a98c02d35f" defer></script>
+  <script src="script.js?v=9a115e4b77" defer></script>
   <script src="../kinetic.js?v=ffe4b73997" defer></script>
   <script src="/js/ga4-events.js?v=c398073a2c" defer></script>
   <script src="/js/migrate-import.js?v=3bf55fbeb9" defer></script>

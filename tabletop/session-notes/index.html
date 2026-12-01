@@ -214,7 +214,7 @@ d.setAttribute('data-theme',t)})();
 <link rel="apple-touch-icon" href="/assets/favicons/favicon-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/css/tool-bridge.css?v=a93e6e1806">
-<link rel="stylesheet" href="/css/pages/tabletop-tool.css?v=5ca22a43cf">
+<link rel="stylesheet" href="/css/pages/tabletop-tool.css?v=1875c154cc">
 <link rel="stylesheet" href="/css/pages/session-notes.css?v=f9846352a7">
 </head>
 <body>
@@ -253,66 +253,96 @@ d.setAttribute('data-theme',t)})();
         </div>
         <h1>Session Notes &amp; <span class="jsw-accent">NPC Log</span></h1>
         <div class="jsw-divider" aria-hidden="true"></div>
-        <p class="jsw-lede">A campaign journal that remembers what the table forgets. Log each session, keep a running list of every NPC your party meets, track the loot — all saved in this browser, and yours to export as Markdown any time.</p>
+        <p class="jsw-lede">A campaign journal that remembers what the table forgets. Log each session, keep a running list of every NPC your party meets, track the loot — all saved in this browser, and yours to copy or export as Markdown any time.</p>
       </div>
     </header>
 
+    <nav class="quick-jump-bar no-print" aria-label="Jump to section">
+      <a href="#panel-sessions">Sessions <span id="jump-sess-count" class="kept-count">(0)</span></a>
+      <a href="#panel-npcs">NPCs <span id="jump-npc-count" class="kept-count">(0)</span></a>
+      <a href="#panel-loot">Loot <span id="jump-loot-count" class="kept-count">(0)</span></a>
+    </nav>
+
     <!-- CAMPAIGN -->
-    <div class="jsw-tool__panel">
+    <div class="jsw-tool__panel no-print">
       <div class="role"><span class="jsw-num">1</span>. Campaign</div>
       <div class="camp-grid">
         <div class="jsw-field">
           <label for="campaign-select">Current campaign</label>
           <select id="campaign-select" class="jsw-select"></select>
         </div>
-        <div class="jsw-field">
-          <label for="new-campaign-name">Start a new one</label>
-          <input type="text" id="new-campaign-name" class="jsw-input" placeholder="Curse of the Ebon Vale&hellip;" maxlength="60">
+        <button type="button" class="jsw-btn" id="copy-md-btn" title="Copy this campaign as Markdown">Copy Markdown</button>
+        <button type="button" class="jsw-btn jsw-btn--ghost" id="print-notes-btn" title="Print clean campaign sheet">Print sheet</button>
+      </div>
+      <details id="campaign-manage" class="collapse-panel" style="margin-top: 16px;">
+        <summary><span>Manage campaigns &amp; backups</span></summary>
+        <div class="camp-grid" style="margin-bottom: 12px;">
+          <div class="jsw-field">
+            <label for="new-campaign-name">Start a new one</label>
+            <input type="text" id="new-campaign-name" class="jsw-input" placeholder="Curse of the Ebon Vale&hellip;" maxlength="60">
+          </div>
+          <button type="button" id="new-campaign-btn" class="jsw-btn">+ New campaign</button>
         </div>
-        <button type="button" id="new-campaign-btn" class="jsw-btn">+ New campaign</button>
-      </div>
-      <div class="camp-actions">
-        <button type="button" class="jsw-btn jsw-btn--ghost" id="export-btn" title="Download this campaign as a .md file">Export campaign (.md)</button>
-        <button type="button" class="jsw-btn jsw-btn--ghost" id="backup-btn" title="Download every campaign as a .json file you can restore later">Back up journal (.json)</button>
-        <button type="button" class="jsw-btn jsw-btn--ghost" id="restore-btn" title="Replace this journal with a .json backup file">Restore backup</button>
-        <input type="file" id="restore-file" accept=".json,application/json" hidden>
-        <button type="button" class="jsw-btn jsw-btn--danger" id="delete-campaign" title="Delete this campaign and all its notes">Delete campaign</button>
-      </div>
+        <div class="camp-actions">
+          <button type="button" class="jsw-btn jsw-btn--ghost" id="export-btn" title="Download this campaign as a .md file">Export campaign (.md)</button>
+          <button type="button" class="jsw-btn jsw-btn--ghost" id="backup-btn" title="Download every campaign as a .json file you can restore later">Back up journal (.json)</button>
+          <button type="button" class="jsw-btn jsw-btn--ghost" id="restore-btn" title="Replace this journal with a .json backup file">Restore backup</button>
+          <input type="file" id="restore-file" accept=".json,application/json" hidden>
+          <button type="button" class="jsw-btn jsw-btn--danger" id="delete-campaign" title="Delete this campaign and all its notes">Delete campaign</button>
+        </div>
+      </details>
       <p class="backup-status" id="backup-status" role="status"></p>
     </div>
 
     <!-- SESSION LOG -->
-    <div class="jsw-tool__panel">
+    <div id="panel-sessions" class="jsw-tool__panel">
       <div class="role"><span class="jsw-num">2</span>. Session log</div>
-      <button type="button" id="new-session" class="jsw-btn">+ New session entry</button>
+      <div class="camp-actions no-print" style="margin-top: 0; margin-bottom: 16px;">
+        <button type="button" id="new-session" class="jsw-btn" style="margin-bottom: 0;">+ New session entry</button>
+        <button type="button" id="load-sample-campaign" class="jsw-btn jsw-btn--ghost" hidden>Load sample campaign</button>
+      </div>
       <div id="session-list" class="jsw-results"></div>
     </div>
 
     <!-- NPC LOG -->
-    <div class="jsw-tool__panel">
+    <div id="panel-npcs" class="jsw-tool__panel">
       <div class="role"><span class="jsw-num">3</span>. NPC log</div>
       <div class="add-row">
         <input type="text" id="npc-name" class="jsw-input" placeholder="Name &mdash; Brennik the innkeeper" maxlength="60" aria-label="NPC name">
         <input type="text" id="npc-note" class="jsw-input" placeholder="Who they are &mdash; owes the party a favor" maxlength="200" aria-label="Who this NPC is">
         <button type="button" class="jsw-btn jsw-btn--ghost" id="npc-add">+ Add NPC</button>
       </div>
-      <input type="search" id="npc-filter" class="jsw-input" placeholder="Find a name&hellip;" aria-label="Filter NPCs">
+      <input type="search" id="npc-filter" class="jsw-input no-print" placeholder="Find a name&hellip;" aria-label="Filter NPCs">
       <p class="sr-only" role="status" id="npc-status"></p>
       <div id="npc-list" class="jsw-results"></div>
     </div>
 
     <!-- LOOT & QUESTS -->
-    <div class="jsw-tool__panel">
+    <div id="panel-loot" class="jsw-tool__panel">
       <div class="role"><span class="jsw-num">4</span>. Loot &amp; quests</div>
       <div class="add-row single">
         <input type="text" id="loot-text" class="jsw-input" placeholder="Sunblade (unidentified) &middot; Find the missing caravan&hellip;" maxlength="120" aria-label="Loot or quest item">
         <button type="button" class="jsw-btn jsw-btn--ghost" id="loot-add">+ Add item</button>
       </div>
       <div id="loot-list" class="jsw-results"></div>
-      <p class="note">Everything on this page lives in this browser only — nothing is uploaded. Back up the journal now and then so your campaign history has a copy you own and can restore.</p>
+      <p class="note no-print">Your campaign notes stay in this browser only. Back up the journal now and then so your campaign history has a copy you own and can restore.</p>
       <a class="xlink" href="/tabletop/initiative-tracker/">
         Fight breaking out? Open the initiative tracker &rarr;
       </a>
+    </div>
+
+    <div id="undo-toast" class="undo-toast" role="status" aria-live="polite" hidden>
+      <span id="undo-toast-msg"></span>
+      <button type="button" id="undo-toast-btn" class="jsw-btn">Undo</button>
+    </div>
+
+    <div class="jsw-tool__panel jsw-book-bridge">
+      <div class="jsw-book-bridge__copy">
+        <span class="jsw-kicker">Between sessions &middot; Free Chapter One</span>
+        <h2>Ebonspire Chronicles</h2>
+        <p>Built by J.S. Warden &mdash; dark fantasy detective noir set in a vertical city carved into a dead volcano. Read Chapter One free, no signup.</p>
+      </div>
+      <a class="jsw-btn jsw-btn--ghost" href="/books/ebonspire-chronicles-preview/">Read Chapter One free &rarr;</a>
     </div>
 
   <!-- AT A GLANCE (P2-c) -->
@@ -449,6 +479,11 @@ d.setAttribute('data-theme',t)})();
         <div class="lbl"><h3>Books by J.S. Warden</h3><p>Ebonspire Chronicles and Overlayed Echoes</p></div>
         <code>&rarr;</code>
       </a>
+      <a class="glass-lite anatomy-row" href="/books/ebonspire-chronicles-preview/">
+        <div class="ix">CH1</div>
+        <div class="lbl"><h3>Read Ebonspire Chronicles &mdash; Chapter One</h3><p>Dark fantasy detective noir in a vertical volcano city (free preview, no signup)</p></div>
+        <code>&rarr;</code>
+      </a>
     </div>
   </section>
 
@@ -494,7 +529,7 @@ d.setAttribute('data-theme',t)})();
   </div>
 </footer>
 
-  <script src="script.js?v=89aabc4b1d" defer></script>
+  <script src="script.js?v=59747ee9fc" defer></script>
   <script src="../kinetic.js?v=ffe4b73997" defer></script>
   <script src="/js/ga4-events.js?v=c398073a2c" defer></script>
   <script src="/js/migrate-import.js?v=3bf55fbeb9" defer></script>

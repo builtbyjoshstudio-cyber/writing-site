@@ -66,3 +66,25 @@
 
 /* the privacy note under the list */
 .studio-tool .note { margin: 18px 0 0; max-width: 68ch; font-size: .9rem; line-height: 1.55; color: var(--text-muted); }
+
+.studio-tool .send-notes-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight-strong);
+  letter-spacing: calc(var(--label-tracking) * .5);
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+}
+.studio-tool .send-notes-link:hover { text-decoration: underline; }
+.studio-tool .send-notes-link[hidden] { display: none; }
+
+@media (max-width: 680px) {
+  .studio-tool .jsw-gen { padding-top: 2px; padding-bottom: 2px; }
+  .studio-tool .result-line { padding: 8px 0; gap: 2px 12px; }
+  .studio-tool .result-line .rv { font-size: .98rem; line-height: 1.45; }
+}

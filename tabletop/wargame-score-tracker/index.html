@@ -214,7 +214,7 @@ d.setAttribute('data-theme',t)})();
 <link rel="apple-touch-icon" href="/assets/favicons/favicon-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/css/tool-bridge.css?v=a93e6e1806">
-<link rel="stylesheet" href="/css/pages/tabletop-tool.css?v=5ca22a43cf">
+<link rel="stylesheet" href="/css/pages/tabletop-tool.css?v=1875c154cc">
 <link rel="stylesheet" href="/css/pages/wargame-score-tracker.css?v=553832962d">
 </head>
 <body>
@@ -258,8 +258,8 @@ d.setAttribute('data-theme',t)})();
     </header>
 
     <!-- SETUP -->
-    <div class="jsw-tool__panel">
-      <div class="role"><span class="jsw-num">1</span>. Match setup</div>
+    <details id="setup-drawer" class="jsw-tool__panel collapse-panel no-print" open>
+      <summary><span><span class="jsw-num">1</span>. Match setup</span></summary>
       <div class="setup-grid">
         <div class="jsw-field">
           <label for="p1-name">Player one</label>
@@ -280,10 +280,15 @@ d.setAttribute('data-theme',t)})();
         </div>
         <button type="button" class="jsw-btn jsw-btn--danger" id="new-match" title="Zero all scores — keeps player names">New match</button>
       </div>
-    </div>
+    </details>
 
     <!-- SCOREBOARD -->
     <div class="jsw-tool__panel">
+      <div id="sticky-score-bar" class="sticky-live-bar no-print" role="region" aria-label="Live score">
+        <span id="sticky-score-text" class="sticky-live-bar__text">R1/5 &middot; Player one 0 &ndash; 0 Player two</span>
+        <button type="button" id="sticky-next-round" class="jsw-btn">Next &rarr;</button>
+      </div>
+
       <div class="jsw-result">
         <span class="jsw-label" id="round-label" aria-live="polite">Battle round <span class="jsw-num">1</span> of <span class="jsw-num">5</span></span>
         <div class="score-line">
@@ -296,9 +301,10 @@ d.setAttribute('data-theme',t)})();
         <span class="jsw-result__detail" id="leader-sub">Even game.</span>
       </div>
 
-      <div class="round-controls">
+      <div class="round-controls no-print">
         <button type="button" class="jsw-btn" id="next-round">Next round &rarr;</button>
         <button type="button" class="jsw-btn jsw-btn--ghost" id="prev-round">&larr; Back</button>
+        <button type="button" class="jsw-btn jsw-btn--ghost" id="copy-match">Copy match summary</button>
       </div>
 
       <div class="panels">
@@ -339,10 +345,24 @@ d.setAttribute('data-theme',t)})();
         </section>
       </div>
 
-      <p class="note">Points are just numbers here — score primaries per round as your mission pack counts them, type secondaries exactly as your scenario names them, and edit any cell when the judge rules against you. Everything stays on this device.</p>
+      <p class="note no-print">Points are just numbers here — score primaries per round as your mission pack counts them, type secondaries exactly as your scenario names them, and edit any cell when the judge rules against you. Your scores stay on this device.</p>
       <a class="xlink" href="/tabletop/dice-roller/">
         Need to roll something off? Open the dice roller &rarr;
       </a>
+    </div>
+
+    <div id="undo-toast" class="undo-toast" role="status" aria-live="polite" hidden>
+      <span id="undo-toast-msg"></span>
+      <button type="button" id="undo-toast-btn" class="jsw-btn">Undo</button>
+    </div>
+
+    <div class="jsw-tool__panel jsw-book-bridge">
+      <div class="jsw-book-bridge__copy">
+        <span class="jsw-kicker">Between sessions &middot; Free Chapter One</span>
+        <h2>Overlayed Echoes</h2>
+        <p>Built by J.S. Warden &mdash; a dark LitRPG about five friends whose tabletop campaign turns physically real. Read Chapter One free (also on Kindle Unlimited).</p>
+      </div>
+      <a class="jsw-btn jsw-btn--ghost" href="/books/overlayed-echoes-preview/">Read Chapter One free &rarr;</a>
     </div>
 
   <!-- AT A GLANCE (P2-c) -->
@@ -476,6 +496,11 @@ d.setAttribute('data-theme',t)})();
         <div class="lbl"><h3>Books by J.S. Warden</h3><p>Ebonspire Chronicles and Overlayed Echoes</p></div>
         <code>&rarr;</code>
       </a>
+      <a class="glass-lite anatomy-row" href="/books/overlayed-echoes-preview/">
+        <div class="ix">CH1</div>
+        <div class="lbl"><h3>Read Overlayed Echoes &mdash; Chapter One</h3><p>A dark LitRPG where a tabletop campaign turns real (free preview, also on Kindle Unlimited)</p></div>
+        <code>&rarr;</code>
+      </a>
     </div>
   </section>
 
@@ -521,7 +546,7 @@ d.setAttribute('data-theme',t)})();
   </div>
 </footer>
 
-  <script src="script.js?v=3212c86ed8" defer></script>
+  <script src="script.js?v=37a8577f12" defer></script>
   <script src="../kinetic.js?v=ffe4b73997" defer></script>
   <script src="/js/ga4-events.js?v=c398073a2c" defer></script>
   <script src="/js/migrate-import.js?v=3bf55fbeb9" defer></script>

@@ -30,7 +30,19 @@
   font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-transform);
   letter-spacing: var(--display-tracking); font-size: clamp(1.5rem, 4.5vw, 2.25rem); line-height: 1.15; color: var(--heading);
 }
-/* loot and plot hook: the script sets the first row's size inline (script.js, unchanged), which wins over this */
+.studio-tool .gen-stage .rv.big--loot {
+  font-size: clamp(1.25rem, 3.5vw, 1.875rem);
+  line-height: 1.25;
+}
+.studio-tool .gen-stage .rv.big--hook {
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: clamp(1.15rem, 3vw, 1.5rem);
+  line-height: 1.35;
+  color: var(--heading);
+}
 
 /* name generator: each of the six names is a button; the picked one carries a bar and the words "picked" */
 .studio-tool .gen-stage button.result-line.pickable { min-height: 44px; padding: 12px 0; border-left: 0; border-radius: 0; }
@@ -71,7 +83,10 @@
 
 @media (max-width: 680px) {
   .studio-tool .gen-bar .jsw-field { flex: 1 1 100%; }
+  .studio-tool .gen-stage { padding: 14px; }
+  .studio-tool .gen-stage .result-line { padding: 8px 0; gap: 2px 10px; }
   .studio-tool .gen-stage .rk { flex-basis: 100%; }
+  .studio-tool .gen-stage .rv { font-size: .98rem; line-height: 1.45; }
 }
 
 /* Character Name Generator specific UX upgrades (scoped to .name-gen-page so Loot/Plot Hook/Tavern stay untouched) */

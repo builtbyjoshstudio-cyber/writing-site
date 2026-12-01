@@ -149,8 +149,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // ---------- generate ----------
   var current = null;
+  var openNotesLink = document.getElementById("open-notes-inline");
+  var sendResetTimer = null;
 
   function generate() {
+    if (openNotesLink) openNotesLink.hidden = true;
     current = {
       name: makeName(),
       occ: pick(OCCUPATIONS),
@@ -176,7 +179,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // ---------- Session Notes bridge ----------
   sendBtn.addEventListener("click", function () {
     if (!current) return;
-    var ok = false;
+    var status = "err";
     try {
       var s = JSON.parse(localStorage.getItem(NOTES_KEY) || "null");
       if (!s || !Array.isArray(s.campaigns) || !s.campaigns.length) {
@@ -198,23 +201,47 @@ document.addEventListener("DOMContentLoaded", function () {
         s.active = "camp1";
       }
       if (!Array.isArray(camp.npcs)) camp.npcs = [];
-      s.seq = (parseInt(s.seq, 10) || 1) + 1;
-      camp.npcs.unshift({
-        id: "gen" + s.seq,
-        name: String(current.name).slice(0, 60),
-        note: String(current.occ + "; " + current.quirk).slice(0, 200)
+      var npcNameVal = String(current.name).slice(0, 60);
+      var npcNoteVal = String(current.occ + "; " + current.quirk).slice(0, 200);
+      var exists = camp.npcs.some(function (n) {
+        return n && n.name === npcNameVal && n.note === npcNoteVal;
       });
-      localStorage.setItem(NOTES_KEY, JSON.stringify(s));
-      ok = true;
-    } catch (e) { ok = false; }
-    var old = sendBtn.textContent;
-    sendBtn.textContent = ok ? "Added to your NPC log ✓" : "Couldn't save — storage blocked";
-    if (ok) sendBtn.classList.add("copied");
-    setTimeout(function () { sendBtn.classList.remove("copied"); sendBtn.textContent = old; }, 1600);
+      if (exists) {
+        status = "dup";
+      } else {
+        s.seq = (parseInt(s.seq, 10) || 1) + 1;
+        camp.npcs.unshift({
+          id: "gen" + s.seq,
+          name: npcNameVal,
+          note: npcNoteVal
+        });
+        localStorage.setItem(NOTES_KEY, JSON.stringify(s));
+        status = "added";
+      }
+    } catch (e) { status = "err"; }
+    clearTimeout(sendResetTimer);
+    if (status === "added") {
+      sendBtn.textContent = "Added to your NPC log ✓";
+      sendBtn.classList.add("copied");
+      if (openNotesLink) openNotesLink.hidden = false;
+    } else if (status === "dup") {
+      sendBtn.textContent = "Already in Session Notes";
+      sendBtn.classList.remove("copied");
+      if (openNotesLink) openNotesLink.hidden = false;
+    } else {
+      sendBtn.textContent = "Couldn't save — storage blocked";
+      sendBtn.classList.remove("copied");
+    }
+    sendResetTimer = setTimeout(function () {
+      sendBtn.classList.remove("copied");
+      sendBtn.textContent = "Add to Session Notes";
+    }, 1800);
   });
 
   // ---------- kept list ----------
   var kept = loadKept();
+  var keptCount = document.getElementById("kept-count");
+  var keepResetTimer = null;
   function loadKept() {
     try {
       var k = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
@@ -225,6 +252,7 @@ document.addEventListener("DOMContentLoaded", function () {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(kept)); } catch (e) {}
   }
   function renderKept() {
+    if (keptCount) keptCount.textContent = kept.length ? "(" + kept.length + ")" : "";
     if (!kept.length) {
       keptList.innerHTML = '<div class="empty-note">Nothing kept yet. Keep the ones the party might meet again.</div>';
       return;
@@ -235,13 +263,23 @@ document.addEventListener("DOMContentLoaded", function () {
         '<button type="button" class="k-btn x" data-del="' + i + '" aria-label="Remove ' + esc(x.slice(0, 40)) + '" title="Remove">&times;</button></div>';
     }).join("");
   }
+  function flashKeep(msg, ok) {
+    clearTimeout(keepResetTimer);
+    keepBtn.textContent = msg;
+    keepBtn.classList.toggle("copied", !!ok);
+    keepResetTimer = setTimeout(function () {
+      keepBtn.classList.remove("copied");
+      keepBtn.textContent = "Keep this one";
+    }, 1800);
+  }
   keepBtn.addEventListener("click", function () {
     if (!current) return;
     var text = asText(current);
-    if (kept.indexOf(text) > -1) return;
+    if (kept.indexOf(text) > -1) { flashKeep("Already kept", false); return; }
     kept.unshift(text);
     if (kept.length > MAX_KEPT) kept.length = MAX_KEPT;
     saveKept(); renderKept();
+    flashKeep("Kept ✓", true);
   });
   keptList.addEventListener("click", function (e) {
     var c = e.target.closest("[data-copy]");

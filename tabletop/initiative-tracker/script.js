@@ -37,6 +37,16 @@ document.addEventListener("DOMContentLoaded", function () {
   var clearBtn = document.getElementById("clear-encounter");
   var listEl   = document.getElementById("combatant-list");
   var exNote   = document.getElementById("example-note");
+  var addDrawer = document.getElementById("add-drawer");
+  var stickyTurnBar  = document.getElementById("sticky-turn-bar");
+  var stickyTurnText = document.getElementById("sticky-turn-text");
+  var stickyNextBtn  = document.getElementById("sticky-next-turn");
+  var copyEncBtn     = document.getElementById("copy-encounter");
+  var undoToast      = document.getElementById("undo-toast");
+  var undoToastMsg   = document.getElementById("undo-toast-msg");
+  var undoToastBtn   = document.getElementById("undo-toast-btn");
+  var lastRemoved    = null;
+  var undoTimer      = null;
 
   var TYPE_LABEL = { pc: "Player", ally: "Ally / NPC", enemy: "Enemy" };
 
@@ -198,9 +208,34 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!state.combatants.length) return;
     if (!isUntouchedExample() && !window.confirm("Remove every combatant and start over?")) return; // the untouched example has nothing to lose
     state = blank();
+    hideUndoToast();
+    if (addDrawer) addDrawer.open = true;
     save(); render();
     nameIn.focus(); // straight into adding your own
   });
+
+  if (stickyNextBtn) {
+    stickyNextBtn.addEventListener("click", function () { nextBtn.click(); });
+  }
+
+  function hideUndoToast() {
+    if (undoToast) undoToast.hidden = true;
+    clearTimeout(undoTimer);
+    undoTimer = null;
+    lastRemoved = null;
+  }
+
+  if (undoToastBtn) {
+    undoToastBtn.addEventListener("click", function () {
+      if (!lastRemoved) return;
+      state.combatants.push(lastRemoved.combatant);
+      state.round = lastRemoved.prevRound;
+      state.turn = Math.min(lastRemoved.prevTurn, Math.max(0, state.combatants.length - 1));
+      if (lastRemoved.combatant.seq >= state.seq) state.seq = lastRemoved.combatant.seq + 1;
+      hideUndoToast();
+      save(); render();
+    });
+  }
 
   // ---------- per-combatant actions ----------
   function byId(id) {
@@ -211,9 +246,13 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function removeCombatant(id) {
+    var removedObj = byId(id);
+    if (!removedObj) return;
     var sorted = order();
     var removedIdx = -1;
     for (var i = 0; i < sorted.length; i++) if (sorted[i].id === id) removedIdx = i;
+    var prevTurn = state.turn;
+    var prevRound = state.round;
     state.combatants = state.combatants.filter(function (c) { return c.id !== id; });
     var n = state.combatants.length;
     if (!n) { state.turn = 0; }
@@ -222,6 +261,14 @@ document.addEventListener("DOMContentLoaded", function () {
       if (state.turn >= n) { state.turn = 0; state.round++; } // active last-in-order removed: turn wraps like Next
     }
     save(); render();
+
+    if (undoToast && undoToastMsg) {
+      lastRemoved = { combatant: removedObj, prevTurn: prevTurn, prevRound: prevRound };
+      undoToastMsg.textContent = "Removed " + removedObj.name + ".";
+      undoToast.hidden = false;
+      clearTimeout(undoTimer);
+      undoTimer = setTimeout(hideUndoToast, 6000);
+    }
   }
 
   function bumpHp(id, delta) {
@@ -281,6 +328,8 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!n) {
       curName.textContent = "Add combatants to start";
       onDeck.textContent = "";
+      if (stickyTurnText) stickyTurnText.textContent = "Round " + state.round + " · No combatants";
+      if (stickyTurnBar) stickyTurnBar.hidden = true;
       listEl.innerHTML = '<div class="empty-note">No one in the fight yet. Add your party and tonight’s monsters above — they’ll still be here next time you open this page.</div>';
       return;
     }
@@ -289,6 +338,8 @@ document.addEventListener("DOMContentLoaded", function () {
     var next = sorted[(state.turn + 1) % n];
     curName.textContent = active.name;
     onDeck.textContent = n > 1 ? "On deck: " + next.name : "";
+    if (stickyTurnBar) stickyTurnBar.hidden = false;
+    if (stickyTurnText) stickyTurnText.textContent = "Round " + state.round + " · " + active.name + (active.hp !== null ? " (" + active.hp + " HP)" : "");
 
     var html = "";
     for (var i = 0; i < n; i++) {
@@ -373,6 +424,53 @@ document.addEventListener("DOMContentLoaded", function () {
       dl.appendChild(o);
     });
   document.body.appendChild(dl);
+
+  function flashCopyEncBtn() {
+    if (!copyEncBtn) return;
+    copyEncBtn.textContent = "Copied ✓";
+    copyEncBtn.classList.add("copied");
+    setTimeout(function () {
+      copyEncBtn.textContent = "Copy encounter";
+      copyEncBtn.classList.remove("copied");
+    }, 1800);
+  }
+  function fallbackCopyEnc(text) {
+    var ta = document.createElement("textarea");
+    var ok = false;
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (copyEncBtn) copyEncBtn.focus();
+    if (ok) flashCopyEncBtn();
+  }
+  if (copyEncBtn) {
+    copyEncBtn.addEventListener("click", function () {
+      var sorted = order();
+      if (!sorted.length) return;
+      var lines = ["Initiative Tracker — Round " + state.round];
+      sorted.forEach(function (c, i) {
+        var mark = i === state.turn ? ">> " : "   ";
+        var hp = c.hp !== null ? " | HP " + c.hp + (c.maxHp !== null ? "/" + c.maxHp : "") : "";
+        var cond = c.conditions.length ? " | [" + c.conditions.join(", ") + "]" : "";
+        lines.push(mark + fmtInit(c.init) + "  " + c.name + " (" + TYPE_LABEL[c.type] + ")" + hp + cond);
+      });
+      var text = lines.join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(flashCopyEncBtn, function () { fallbackCopyEnc(text); });
+      } else {
+        fallbackCopyEnc(text);
+      }
+    });
+  }
+
+  if (addDrawer && window.innerWidth <= 680 && state.combatants.length > 0) {
+    addDrawer.open = false;
+  }
 
   render();
 });

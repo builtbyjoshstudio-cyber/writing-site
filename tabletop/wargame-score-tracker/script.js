@@ -41,6 +41,15 @@ document.addEventListener("DOMContentLoaded", function () {
   var secPtsIn  = [document.getElementById("sec1-pts"), document.getElementById("sec2-pts")];
   var secAddBtn = [document.getElementById("sec1-add"), document.getElementById("sec2-add")];
   var secLists  = [document.getElementById("sec1-list"), document.getElementById("sec2-list")];
+  var setupDrawer = document.getElementById("setup-drawer");
+  var stickyScoreText = document.getElementById("sticky-score-text");
+  var stickyNextBtn   = document.getElementById("sticky-next-round");
+  var copyMatchBtn    = document.getElementById("copy-match");
+  var undoToast       = document.getElementById("undo-toast");
+  var undoToastMsg    = document.getElementById("undo-toast-msg");
+  var undoToastBtn    = document.getElementById("undo-toast-btn");
+  var lastRemovedSec  = null;
+  var undoSecTimer    = null;
 
   var DEFAULT_NAMES = ["Player one", "Player two"];
 
@@ -130,6 +139,9 @@ document.addEventListener("DOMContentLoaded", function () {
     else {
       var lead = a > b ? 0 : 1;
       leaderSub.textContent = shownName(lead) + " leads by " + Math.abs(a - b) + ".";
+    }
+    if (stickyScoreText) {
+      stickyScoreText.textContent = "R" + state.round + "/" + state.rounds + " · " + shownName(0) + " " + a + " – " + b + " " + shownName(1);
     }
   }
 
@@ -249,6 +261,74 @@ document.addEventListener("DOMContentLoaded", function () {
     save(); renderSecondaries(p); updateScore();
   }
 
+  function hideUndoSecToast() {
+    if (undoToast) undoToast.hidden = true;
+    clearTimeout(undoSecTimer);
+    undoSecTimer = null;
+    lastRemovedSec = null;
+  }
+
+  if (undoToastBtn) {
+    undoToastBtn.addEventListener("click", function () {
+      if (!lastRemovedSec) return;
+      var pIdx = lastRemovedSec.playerIdx;
+      var list = state.players[pIdx].secondaries;
+      var at = Math.min(lastRemovedSec.index, list.length);
+      list.splice(at, 0, lastRemovedSec.item);
+      hideUndoSecToast();
+      save(); renderSecondaries(pIdx); updateScore();
+    });
+  }
+
+  if (stickyNextBtn) {
+    stickyNextBtn.addEventListener("click", function () { nextBtn.click(); });
+  }
+
+  function flashCopyMatch() {
+    if (!copyMatchBtn) return;
+    copyMatchBtn.textContent = "Copied ✓";
+    copyMatchBtn.classList.add("copied");
+    setTimeout(function () {
+      copyMatchBtn.textContent = "Copy match summary";
+      copyMatchBtn.classList.remove("copied");
+    }, 1800);
+  }
+  function fallbackCopyMatch(text) {
+    var ta = document.createElement("textarea");
+    var ok = false;
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (copyMatchBtn) copyMatchBtn.focus();
+    if (ok) flashCopyMatch();
+  }
+  if (copyMatchBtn) {
+    copyMatchBtn.addEventListener("click", function () {
+      var lines = [
+        "Wargame Match Summary (Round " + state.round + " of " + state.rounds + ")",
+        shownName(0) + ": " + total(0) + " VP (CP: " + state.players[0].cp + ")",
+        shownName(1) + ": " + total(1) + " VP (CP: " + state.players[1].cp + ")",
+        "---"
+      ];
+      [0, 1].forEach(function (p) {
+        var prims = state.players[p].primaries.slice(0, state.rounds).map(function (v, idx) { return "R" + (idx + 1) + ":" + v; }).join(" ");
+        var secs = state.players[p].secondaries.map(function (x) { return x.name + " (" + x.pts + ")"; }).join(", ") || "None";
+        lines.push(shownName(p) + " — Primaries [" + prims + "] | Secondaries: " + secs);
+      });
+      var text = lines.join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(flashCopyMatch, function () { fallbackCopyMatch(text); });
+      } else {
+        fallbackCopyMatch(text);
+      }
+    });
+  }
+
   for (var pi = 0; pi < 2; pi++) {
     (function (p) {
       secAddBtn[p].addEventListener("click", function () { addSecondary(p); });
@@ -277,15 +357,30 @@ document.addEventListener("DOMContentLoaded", function () {
       secLists[p].addEventListener("click", function (e) {
         var t = e.target.closest("button[data-id]");
         if (!t) return;
-        var hit = state.players[p].secondaries.filter(function (x) { return x.id === t.getAttribute("data-id"); })[0];
-        if (!hit || !window.confirm("Remove " + (hit.name || "this secondary") + "?")) return;
-        state.players[p].secondaries = state.players[p].secondaries.filter(function (x) {
-          return x.id !== t.getAttribute("data-id");
-        });
+        var id = t.getAttribute("data-id");
+        var list = state.players[p].secondaries;
+        var idx = -1;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === id) { idx = i; break; }
+        }
+        if (idx === -1) return;
+        var hit = list[idx];
+        list.splice(idx, 1);
         save(); renderSecondaries(p); updateScore();
-        secNameIn[p].focus(); // keyboard users land somewhere useful, not <body>
+        if (undoToast && undoToastMsg) {
+          lastRemovedSec = { playerIdx: p, item: hit, index: idx };
+          undoToastMsg.textContent = "Removed " + (hit.name || "secondary") + ".";
+          undoToast.hidden = false;
+          clearTimeout(undoSecTimer);
+          undoSecTimer = setTimeout(hideUndoSecToast, 6000);
+        }
+        secNameIn[p].focus();
       });
     })(pi);
+  }
+
+  if (setupDrawer && window.innerWidth <= 680) {
+    setupDrawer.open = false;
   }
 
   // ---------- render all ----------

@@ -43,8 +43,55 @@ document.addEventListener("DOMContentLoaded", function () {
   var resultSub   = document.getElementById("result-sub");
   var rollOneBtn  = document.getElementById("roll-one");
   var rollThreeBtn= document.getElementById("roll-three");
+  var copyRollBtn = document.getElementById("copy-roll-btn");
+  var presetChips = document.querySelectorAll(".preset-chip[data-preset]");
   var histEl      = document.getElementById("history");
   var clearHist   = document.getElementById("clear-history");
+  var lastRollText = "";
+
+  var STARTERS = {
+    tavern: {
+      name: "Tavern Moments (example)",
+      lines: [
+        "A hooded stranger buys a round and asks one question too many",
+        "The bard knows exactly one song, and it's about the party",
+        "Two farmers argue over a pig neither of them owns",
+        "The fireplace spits green sparks; the regulars don't react",
+        "A wanted poster looks suspiciously like one of you",
+        "The cook is out of everything except stew. It is always stew",
+        "The dice game in the corner is absolutely rigged",
+        "Someone's pet raven keeps stealing spoons",
+        "The barkeep quietly waters down a dangerous patron's drink",
+        "A courier bursts in looking for someone who just left"
+      ]
+    },
+    road: {
+      name: "Road Encounters",
+      lines: [
+        "An overturned salt cart blocks the ford; the driver is nowhere near it",
+        "Milestones along this stretch all point back to the town you just left",
+        "A pilgrim offers a warm meat pie in exchange for one true rumor",
+        "Three crows sit on a hanging cage, repeating a merchant's last price",
+        "Fresh wagon ruts veer straight off the road into waist-high brambles",
+        "A rain-soaked shrine still has a lit oil lamp and two silver coins",
+        "Two bounty hunters argue whether the poster matches your party's wizard",
+        "A mule wearing an immaculate velvet blanket grazes beside the ditch"
+      ]
+    },
+    pockets: {
+      name: "Goblin Pockets",
+      lines: [
+        "Half a tallow candle, already chewed at the flat end",
+        "Three mismatched pewter buttons wrapped in oiled twine",
+        "A tiny iron key tied with red thread to a dried frog foot",
+        "Seven copper pieces, one bitten nearly in half",
+        "A folded pastry receipt from a bakery thirty miles away",
+        "Four knucklebones loaded with lead wax on one side",
+        "A brass spectacle lens cracked clean down the middle",
+        "An unlabelled corked vial that smells sharply of peppermint"
+      ]
+    }
+  };
 
   // ---------- helpers ----------
   function esc(s) {
@@ -415,10 +462,12 @@ document.addEventListener("DOMContentLoaded", function () {
     if (hit) {
       resultText.innerHTML = '<span class="num">' + n + "</span> — " + esc(hit.text);
       resultSub.textContent = "d" + max;
+      lastRollText = t.name + " (d" + max + " → " + n + "): " + hit.text;
       pushHistory("d" + max + " → " + n, hit.text);
     } else {
       resultText.innerHTML = '<span class="num">' + n + "</span> — no entry covers this number";
       resultSub.textContent = "d" + max + " · your ranges have a gap here";
+      lastRollText = t.name + " (d" + max + " → " + n + "): no entry";
       pushHistory("d" + max + " → " + n, "(gap — no entry)");
     }
   });
@@ -449,8 +498,87 @@ document.addEventListener("DOMContentLoaded", function () {
       return '<span class="num">' + r.n + "</span> — " + esc(r.text);
     }).join("<br>");
     resultSub.textContent = "d" + max + " · " + picked.length + " distinct" + (picked.length < 3 && t.entries.length >= 3 ? " (gaps or overlaps limited the batch)" : "");
+    lastRollText = t.name + ":\n" + picked.map(function (r) { return r.n + " — " + r.text; }).join("\n");
     picked.slice().reverse().forEach(function (r) { pushHistory("d" + max + " → " + r.n, r.text); }); // history reads top-to-bottom like the panel
   });
+
+  function flashCopyRoll() {
+    if (!copyRollBtn) return;
+    copyRollBtn.textContent = "Copied ✓";
+    copyRollBtn.classList.add("copied");
+    setTimeout(function () {
+      copyRollBtn.textContent = "Copy roll";
+      copyRollBtn.classList.remove("copied");
+    }, 1800);
+  }
+  function fallbackCopyRoll(text) {
+    var ta = document.createElement("textarea");
+    var ok = false;
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (copyRollBtn) copyRollBtn.focus();
+    if (ok) flashCopyRoll();
+  }
+  if (copyRollBtn) {
+    copyRollBtn.addEventListener("click", function () {
+      var text = lastRollText || resultText.textContent.trim();
+      if (!text || text === "Pick a table and hit Roll.") return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(flashCopyRoll, function () { fallbackCopyRoll(text); });
+      } else {
+        fallbackCopyRoll(text);
+      }
+    });
+  }
+
+  function renderPresetChips() {
+    var curName = activeTable().name;
+    presetChips.forEach(function (btn) {
+      var spec = STARTERS[btn.getAttribute("data-preset")];
+      btn.setAttribute("aria-pressed", String(!!spec && curName === spec.name));
+    });
+  }
+
+  presetChips.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-preset");
+      var spec = STARTERS[key];
+      if (!spec) return;
+      var existing = state.tables.filter(function (x) { return x.name === spec.name; })[0];
+      if (existing) {
+        state.active = existing.id;
+      } else if (state.tables.length < MAX_TABLES) {
+        var t = blankTable(spec.name, 0);
+        t.id = uid("t");
+        spec.lines.forEach(function (line, i) {
+          t.entries.push({ id: uid("e"), min: i + 1, max: i + 1, text: line });
+        });
+        state.tables.push(t);
+        state.active = t.id;
+      }
+      save(); renderAll();
+      rollOneBtn.click();
+    });
+  });
+
+  function showSampleRoll() {
+    var t = activeTable();
+    var max = t ? tableMax(t) : 0;
+    if (!max) return;
+    var n = rollDie(max);
+    var hit = findEntry(t, n);
+    if (!hit) return;
+    resultLbl.textContent = t.name + " · Sample roll";
+    resultText.innerHTML = '<span class="num">' + n + "</span> — " + esc(hit.text);
+    resultSub.textContent = "d" + max;
+    lastRollText = t.name + " (d" + max + " → " + n + "): " + hit.text;
+  }
 
   // ---------- history ----------
   function renderHistory() {
@@ -474,7 +602,9 @@ document.addEventListener("DOMContentLoaded", function () {
     renderTables();
     renderEntries();
     renderHistory();
+    renderPresetChips();
   }
 
   renderAll();
+  showSampleRoll();
 });

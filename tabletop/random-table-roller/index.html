@@ -214,7 +214,7 @@ d.setAttribute('data-theme',t)})();
 <link rel="apple-touch-icon" href="/assets/favicons/favicon-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/css/tool-bridge.css?v=a93e6e1806">
-<link rel="stylesheet" href="/css/pages/tabletop-tool.css?v=5ca22a43cf">
+<link rel="stylesheet" href="/css/pages/tabletop-tool.css?v=1875c154cc">
 <link rel="stylesheet" href="/css/pages/random-table-roller.css?v=d440bcbbba">
 </head>
 <body>
@@ -260,13 +260,19 @@ d.setAttribute('data-theme',t)})();
     <!-- ROLL (the point of the tool — first) -->
     <div class="jsw-tool__panel">
       <div class="role"><span class="jsw-num">1</span>. Pick a table &amp; roll</div>
-      <div class="roll-bar">
+      <div class="preset-chips no-print" role="group" aria-label="Starter tables">
+        <button type="button" class="preset-chip" data-preset="tavern">Tavern Moments</button>
+        <button type="button" class="preset-chip" data-preset="road">Road Encounters</button>
+        <button type="button" class="preset-chip" data-preset="pockets">Goblin Pockets</button>
+      </div>
+      <div class="roll-bar no-print">
         <div class="jsw-field">
           <label for="table-select">Table</label>
           <select id="table-select" class="jsw-select"></select>
         </div>
         <button type="button" class="jsw-btn" id="roll-one">Roll</button>
         <button type="button" class="jsw-btn jsw-btn--ghost" id="roll-three" title="Three distinct results — great for encounters and loot batches">Roll <span class="jsw-num">3</span>, no repeats</button>
+        <button type="button" class="jsw-btn jsw-btn--ghost" id="copy-roll-btn">Copy roll</button>
       </div>
       <div class="jsw-result" role="status" aria-live="polite">
         <span class="jsw-label" id="result-label">Result</span>
@@ -281,7 +287,7 @@ d.setAttribute('data-theme',t)})();
     </div>
 
     <!-- BUILD -->
-    <div class="jsw-tool__panel">
+    <div class="jsw-tool__panel no-print">
       <div class="role"><span class="jsw-num">2</span>. Build your own table</div>
       <div class="jsw-field paste-field">
       <label for="paste-box">Paste any list — one result per line. Numbers optional: <span class="jsw-formula">7: text</span> keeps its number, <span class="jsw-formula">01-05: text</span> makes a weighted range</label>
@@ -300,11 +306,11 @@ d.setAttribute('data-theme',t)})();
       </div>
       <p class="die-note" id="die-note">Empty table</p>
       <div id="entry-list" class="jsw-results"></div>
-      <p class="note">Everything above lands in whichever table is selected up top (adding to the untouched example starts a new table of your own instead; a paste numbered from <span class="jsw-num">11</span> up extends it). Rolls use the same unbiased crypto randomness as the dice roller, and your tables never leave this device.</p>
+      <p class="note">Everything above lands in whichever table is selected up top (adding to the untouched example starts a new table of your own instead; a paste numbered from <span class="jsw-num">11</span> up extends it). Rolls use the same unbiased crypto randomness as the dice roller, and your tables stay on this device.</p>
     </div>
 
     <!-- MANAGE -->
-    <div class="jsw-tool__panel">
+    <div class="jsw-tool__panel no-print">
       <div class="role"><span class="jsw-num">3</span>. More tables</div>
       <div class="lib-grid">
         <div class="jsw-field">
@@ -321,6 +327,15 @@ d.setAttribute('data-theme',t)})();
       <a class="xlink" href="/tabletop/session-notes/">
         Rolled something worth keeping? Log it in your session notes &rarr;
       </a>
+    </div>
+
+    <div class="jsw-tool__panel jsw-book-bridge">
+      <div class="jsw-book-bridge__copy">
+        <span class="jsw-kicker">Between sessions &middot; Free Chapter One</span>
+        <h2>Overlayed Echoes</h2>
+        <p>Built by J.S. Warden &mdash; a dark LitRPG about five friends whose tabletop campaign turns physically real. Read Chapter One free (also on Kindle Unlimited).</p>
+      </div>
+      <a class="jsw-btn jsw-btn--ghost" href="/books/overlayed-echoes-preview/">Read Chapter One free &rarr;</a>
     </div>
 
   <!-- AT A GLANCE (P2-c) -->
@@ -455,6 +470,11 @@ d.setAttribute('data-theme',t)})();
         <div class="lbl"><h3>Books by J.S. Warden</h3><p>Ebonspire Chronicles and Overlayed Echoes</p></div>
         <code>&rarr;</code>
       </a>
+      <a class="glass-lite anatomy-row" href="/books/overlayed-echoes-preview/">
+        <div class="ix">CH1</div>
+        <div class="lbl"><h3>Read Overlayed Echoes &mdash; Chapter One</h3><p>A dark LitRPG where a tabletop campaign turns real (free preview, also on Kindle Unlimited)</p></div>
+        <code>&rarr;</code>
+      </a>
     </div>
   </section>
 
@@ -500,7 +520,7 @@ d.setAttribute('data-theme',t)})();
   </div>
 </footer>
 
-  <script src="script.js?v=94c3f639cd" defer></script>
+  <script src="script.js?v=aef419a4eb" defer></script>
   <script src="../kinetic.js?v=ffe4b73997" defer></script>
   <script src="/js/ga4-events.js?v=c398073a2c" defer></script>
   <script src="/js/migrate-import.js?v=3bf55fbeb9" defer></script>
