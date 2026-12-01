@@ -2,6 +2,31 @@
    the error line) and the controls its styles.css draws by ID, in the pack's tool-part look.
    Loads after tool-bridge.css and tabletop-tool.css. Tokens only. */
 
+/* builder + result workspace: result first & compact sticky on mobile; 2-col on desktop */
+.studio-tool .dice-workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 30px; align-items: start; }
+.studio-tool .dice-build-panel, .studio-tool .dice-result-panel { min-width: 0; max-width: 100%; }
+.studio-tool .dice-workspace + .jsw-tool__panel { margin-top: 24px; }
+@media (min-width: 920px) {
+  .studio-tool .dice-workspace { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 24px; }
+  .studio-tool .dice-build-panel { order: 1; }
+  .studio-tool .dice-result-panel { order: 2; position: sticky; top: 18px; }
+}
+@media (max-width: 919px) {
+  .studio-tool .dice-result-panel { position: sticky; top: 8px; z-index: 15; padding: 12px 14px; }
+  .studio-tool .dice-result-panel .jsw-result { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 12px; text-align: left; }
+  .studio-tool .dice-result-panel .result-meta { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; min-width: 0; }
+  .studio-tool .dice-result-panel .jsw-result__value { display: inline-block; margin: 0; font-size: 2.15rem; }
+  .studio-tool .dice-result-panel .jsw-result__detail { display: inline-block; margin: 0; }
+  .studio-tool .dice-result-panel .dice-out { justify-content: flex-start; margin-top: 8px; }
+  .studio-tool .dice-result-panel .die-face { min-width: 40px; height: 34px; font-size: .95rem; padding: 0 7px; }
+  .studio-tool .jsw-page-head + .dice-workspace { margin-top: 20px; }
+}
+.studio-tool #copy-roll { margin-top: 10px; min-height: 44px; padding: 10px 16px; }
+@media (max-width: 919px) {
+  .studio-tool .dice-result-panel #copy-roll { margin-top: 0; }
+}
+.studio-tool #copy-roll.copied { color: var(--success); border-color: var(--success); }
+
 /* the die pad (.die-pad.jsw-dice / .die-btn.jsw-die): the pack's die buttons; drop the studio's lift and fill */
 .studio-tool .die-pad.jsw-dice { display: flex; }
 .studio-tool .die-btn { box-shadow: none; transition: border-color .15s ease, color .15s ease; }
@@ -18,15 +43,39 @@
 .studio-tool .pool-chip button:hover { color: var(--alert); }
 .studio-tool .pool-empty { font-family: var(--font-body); font-size: .92rem; color: var(--text-muted); }
 
-/* notation, modifier and Roll */
-.studio-tool .roll-controls { margin-top: 18px; gap: 14px; }
+/* modifier and Roll */
+.studio-tool .roll-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; margin-top: 16px; }
+.studio-tool .roll-controls .jsw-input { min-height: 44px; }
 .studio-tool #roll-btn {
+  grid-column: auto; justify-content: center;
   font-family: var(--font-label); font-size: var(--label-size); font-weight: var(--label-weight-strong);
   letter-spacing: calc(var(--label-tracking) * .6); text-transform: uppercase; line-height: 1.2;
   padding: 14px 26px; min-height: 44px; border-radius: var(--radius); box-shadow: none; transition: background-color .16s ease;
 }
 .studio-tool #roll-btn:hover { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--on-accent); transform: none; box-shadow: none; }
 .studio-tool .quick-line { margin-top: 16px; gap: 10px; }
+.studio-tool .quick-line .jsw-btn { min-height: 44px; }
+
+/* collapsible custom notation drawer */
+.studio-tool .notation-drawer { margin-top: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-sunk); padding: 0 14px; }
+.studio-tool .notation-drawer summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 10px 0; cursor: pointer; list-style: none;
+  font-family: var(--font-label); font-size: var(--label-size); font-weight: var(--label-weight);
+  letter-spacing: calc(var(--label-tracking) * .5); text-transform: uppercase; color: var(--text-muted);
+}
+.studio-tool .notation-drawer summary::-webkit-details-marker { display: none; }
+.studio-tool .notation-drawer summary::after { content: "+"; font-family: var(--font-numeric); color: var(--accent); font-size: 1.1rem; flex: none; }
+.studio-tool .notation-drawer[open] summary::after { content: "\2212"; }
+.studio-tool .notation-drawer-body { padding: 4px 0 14px; }
+.studio-tool .notation-drawer { min-width: 0; max-width: 100%; }
+.studio-tool .notation-drawer .jsw-input { min-height: 44px; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
+
+/* book preview bridge card */
+.studio-tool .jsw-book-bridge { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; border-color: var(--accent-line); }
+.studio-tool .jsw-book-bridge__copy { flex: 1 1 260px; min-width: 0; }
+.studio-tool .jsw-book-bridge__copy h2 { margin: 6px 0 8px; font-size: 1.35rem; color: var(--heading); }
+.studio-tool .jsw-book-bridge__copy p { margin: 0; color: var(--text); max-width: 56ch; }
+.studio-tool .jsw-book-bridge .jsw-btn { min-height: 44px; flex: 0 0 auto; }
 
 /* notation inside a button keeps its case (the button face is the label face, uppercase) */
 .studio-tool .jsw-btn .jsw-formula { text-transform: none; letter-spacing: 0; }
@@ -70,9 +119,15 @@
 }
 .studio-tool #clear-history:hover { color: var(--heading); border-color: var(--heading); }
 .studio-tool .jsw-results .hist-row {
-  grid-template-columns: minmax(0, max-content) minmax(0, 1fr) auto; gap: 6px 16px; align-items: baseline;
-  margin: 0; padding: 12px 2px; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr) auto auto; gap: 6px 14px; align-items: center;
+  margin: 0; padding: 10px 2px; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
 }
+.studio-tool .hist-reroll {
+  width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line-strong); border-radius: var(--radius);
+  background: transparent; color: var(--text-muted); font-size: 1.1rem; cursor: pointer;
+}
+.studio-tool .hist-reroll:hover { color: var(--accent); border-color: var(--accent); }
 .studio-tool .hist-row .hx { font-family: var(--font-numeric); font-weight: var(--numeric-weight); font-variant-numeric: tabular-nums lining-nums; font-size: .95rem; color: var(--text); white-space: normal; overflow-wrap: anywhere; }
 .studio-tool .hist-row .hd { font-family: var(--font-numeric); font-variant-numeric: tabular-nums lining-nums; font-size: .9rem; color: var(--text-muted); }
 .studio-tool .hist-row .hv { font-family: var(--font-numeric); font-weight: var(--numeric-weight); font-variant-numeric: tabular-nums lining-nums; font-size: 1.25rem; color: var(--heading); }

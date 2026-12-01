@@ -38,16 +38,19 @@ document.addEventListener("DOMContentLoaded", function () {
   var resultTot  = document.getElementById("result-total");
   var resultNot  = document.getElementById("result-notation");
   var diceOut    = document.getElementById("dice-out");
+  var copyRollBtn = document.getElementById("copy-roll");
+  var notationDrawer = document.getElementById("notation-drawer");
 
   var histEl     = document.getElementById("history");
   var clearHist  = document.getElementById("clear-history");
 
   // pool = { sides: count }, insertion-ordered by first tap
   // The pool isn't saved, so every load opens holding 1 × d20 — the very first Roll works.
-  // The first die tap replaces that d20, so tapping builds the user's own pool, not one on top of it.
+  // Tapping d20 adds a second d20; tapping another die replaces the initial seed with the user's pick.
   var pool = { "20": 1 };
   var poolOrder = ["20"];
   var poolIsSeed = true;
+  var lastRollText = "";
   var history = loadHistory();
 
   function loadHistory() {
@@ -58,7 +61,13 @@ document.addEventListener("DOMContentLoaded", function () {
       return h.slice(0, MAX_HISTORY)
         .filter(function (e) { return e && typeof e === "object"; })
         .map(function (e) {
-          return { desc: String(e.desc || ""), detail: String(e.detail || ""), total: Number(e.total) || 0 };
+          return {
+            desc: String(e.desc || ""),
+            detail: String(e.detail || ""),
+            total: Number(e.total) || 0,
+            expr: e.expr ? String(e.expr) : "",
+            label: e.label ? String(e.label) : ""
+          };
         });
     } catch (e) { return []; }
   }
@@ -167,7 +176,7 @@ document.addEventListener("DOMContentLoaded", function () {
     errEl.className = "err";
   }
 
-  function doRoll(expr, label) {
+  function doRoll(expr, label, recordHistory) {
     clearError();
     var parsed = parse(expr);
     if (parsed.error) { showError(parsed.error); return; }
@@ -190,10 +199,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
     var detail = r.out.filter(function (d) { return d.kind === "die"; })
       .map(function (d) { return d.dropped ? "(" + d.v + ")" : d.v; }).join(" ");
-    history.unshift({ desc: (label ? label + " · " : "") + r.desc, detail: detail, total: r.total });
-    if (history.length > MAX_HISTORY) history.length = MAX_HISTORY;
-    saveHistory();
-    renderHistory();
+    lastRollText = (label ? label + " · " : "") + r.desc + " = " + r.total + (detail ? " [" + detail + "]" : "");
+
+    if (recordHistory !== false) {
+      history.unshift({
+        desc: (label ? label + " · " : "") + r.desc,
+        detail: detail,
+        total: r.total,
+        expr: r.desc,
+        label: label || ""
+      });
+      if (history.length > MAX_HISTORY) history.length = MAX_HISTORY;
+      saveHistory();
+      renderHistory();
+    }
   }
 
   // ---------- pool ----------
@@ -217,7 +236,10 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll(".die-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var s = btn.getAttribute("data-die");
-      if (poolIsSeed) { pool = {}; poolOrder = []; poolIsSeed = false; }
+      if (poolIsSeed) {
+        poolIsSeed = false;
+        if (s !== "20") { pool = {}; poolOrder = []; }
+      }
       if (!pool[s]) {
         pool[s] = 0;
         if (poolOrder.indexOf(s) === -1) poolOrder.push(s);
@@ -271,6 +293,43 @@ document.addEventListener("DOMContentLoaded", function () {
   disBtn.addEventListener("click", function () { doRoll("2d20kl1" + modSuffix(), "Disadvantage"); });
   statsBtn.addEventListener("click", function () { doRoll("4d6kh3", "Ability score"); });
 
+  function copyText(text, btn) {
+    function flash(ok) {
+      if (!btn) return;
+      if (!btn.getAttribute("data-label")) btn.setAttribute("data-label", btn.textContent);
+      if (btn._flashT) clearTimeout(btn._flashT);
+      btn.classList.toggle("copied", ok);
+      btn.textContent = ok ? "Copied ✓" : "Couldn't copy";
+      btn._flashT = setTimeout(function () {
+        btn.classList.remove("copied");
+        btn.textContent = btn.getAttribute("data-label");
+      }, 1200);
+    }
+    function fallback(t) {
+      var ta = document.createElement("textarea");
+      ta.value = t;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { flash(true); }, function () { flash(fallback(text)); });
+    } else {
+      flash(fallback(text));
+    }
+  }
+  if (copyRollBtn) {
+    copyRollBtn.addEventListener("click", function () {
+      if (lastRollText) copyText(lastRollText, copyRollBtn);
+    });
+  }
+
   // ---------- history ----------
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (ch) {
@@ -282,10 +341,21 @@ document.addEventListener("DOMContentLoaded", function () {
       histEl.innerHTML = '<div class="empty-note">No rolls yet. The last ' + MAX_HISTORY + " land here — with their full breakdown — and stay put until you clear them.</div>";
       return;
     }
-    histEl.innerHTML = history.map(function (h) {
-      return '<div class="hist-row"><span class="hx">' + esc(h.desc) + '</span><span class="hd">' + esc(h.detail) + '</span><span class="hv">' + h.total + "</span></div>";
+    histEl.innerHTML = history.map(function (h, i) {
+      return '<div class="hist-row"><span class="hx">' + esc(h.desc) + '</span><span class="hd">' + esc(h.detail) + '</span><span class="hv">' + h.total + '</span>' +
+        '<button type="button" class="hist-reroll" data-reroll="' + i + '" aria-label="Re-roll ' + esc(h.desc) + '" title="Re-roll">&#8635;</button></div>';
     }).join("");
   }
+  histEl.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-reroll]");
+    if (!b) return;
+    var item = history[parseInt(b.getAttribute("data-reroll"), 10)];
+    if (!item) return;
+    var parts = item.desc.split(" · ");
+    var expr = item.expr || (parts.length > 1 ? parts[parts.length - 1] : item.desc);
+    var lbl = item.label || (parts.length > 1 ? parts.slice(0, -1).join(" · ") : "");
+    doRoll(expr, lbl || undefined);
+  });
   clearHist.addEventListener("click", function () {
     if (!history.length) return;
     if (!window.confirm("Clear roll history?")) return;
@@ -294,6 +364,10 @@ document.addEventListener("DOMContentLoaded", function () {
     renderHistory();
   });
 
+  if (notationDrawer && window.innerWidth >= 920) {
+    notationDrawer.open = true;
+  }
   renderPool();
   renderHistory();
+  doRoll("1d20", "Sample d20", false);
 });

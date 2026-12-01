@@ -215,7 +215,7 @@ d.setAttribute('data-theme',t)})();
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/css/tool-bridge.css?v=a93e6e1806">
 <link rel="stylesheet" href="/css/pages/tabletop-tool.css?v=5ca22a43cf">
-<link rel="stylesheet" href="/css/pages/dice-roller.css?v=13715f9dbd">
+<link rel="stylesheet" href="/css/pages/dice-roller.css?v=7dc23e06d7">
 </head>
 <body>
 <a class="jsw-skip" href="#main">Skip to content</a>
@@ -253,53 +253,65 @@ d.setAttribute('data-theme',t)})();
         </div>
         <h1>Dice <span class="jsw-accent">Roller</span></h1>
         <div class="jsw-divider" aria-hidden="true"></div>
-        <p class="jsw-lede">Tap dice to build a pool or type notation like <span class="jsw-formula">3d6+2</span> — advantage, disadvantage, and keep-highest included. Every roll lands in a history that stays on this device.</p>
+        <p class="jsw-lede">Ad-free tabletop dice with unbiased Web Crypto rolls, full notation (<span class="jsw-formula">3d6+2</span>, <span class="jsw-formula">4d6kh3</span>), and struck-through dropped dice so the whole table sees every roll. Your roll history stays in your browser &mdash; no signup.</p>
       </div>
     </header>
 
-    <!-- BUILD A ROLL -->
-    <div class="jsw-tool__panel">
-      <div class="role"><span class="jsw-num">1</span>. Build a roll</div>
-      <div class="die-pad jsw-dice">
-        <button type="button" class="die-btn jsw-die" data-die="4">d4</button>
-        <button type="button" class="die-btn jsw-die" data-die="6">d6</button>
-        <button type="button" class="die-btn jsw-die" data-die="8">d8</button>
-        <button type="button" class="die-btn jsw-die" data-die="10">d10</button>
-        <button type="button" class="die-btn jsw-die" data-die="12">d12</button>
-        <button type="button" class="die-btn jsw-die" data-die="20">d20</button>
-        <button type="button" class="die-btn jsw-die" data-die="100">d100</button>
-      </div>
-      <div class="pool-line" id="pool"></div>
-
-      <div class="roll-controls">
-        <div class="jsw-field">
-          <label for="notation">Or type notation</label>
-          <input type="text" id="notation" class="jsw-input jsw-input--num" placeholder="3d6+2 &middot; 4d6kh3 &middot; 2d20kl1 &middot; 1d8+1d6+3" autocomplete="off" spellcheck="false">
+    <div class="dice-workspace">
+      <!-- RESULT (first on mobile & sticky beside builder on desktop) -->
+      <div class="jsw-tool__panel dice-result-panel" id="dice-result-panel">
+        <div class="jsw-result" role="status" aria-live="polite">
+          <div class="result-meta">
+            <span class="jsw-label" id="result-label">Sample d20</span>
+            <span class="jsw-result__value" id="result-total">&mdash;</span>
+            <span class="jsw-result__detail jsw-formula" id="result-notation">1d20</span>
+          </div>
+          <button type="button" id="copy-roll" class="jsw-btn jsw-btn--ghost">Copy roll</button>
         </div>
-        <div class="jsw-field">
-          <label for="modifier">Modifier</label>
-          <input type="number" id="modifier" class="jsw-input" value="0" step="1">
+        <div class="dice-out" id="dice-out"></div>
+      </div>
+
+      <!-- BUILD A ROLL -->
+      <div class="jsw-tool__panel dice-build-panel">
+        <div class="role"><span class="jsw-num">1</span>. Build a roll</div>
+        <div class="die-pad jsw-dice">
+          <button type="button" class="die-btn jsw-die" data-die="4">d4</button>
+          <button type="button" class="die-btn jsw-die" data-die="6">d6</button>
+          <button type="button" class="die-btn jsw-die" data-die="8">d8</button>
+          <button type="button" class="die-btn jsw-die" data-die="10">d10</button>
+          <button type="button" class="die-btn jsw-die" data-die="12">d12</button>
+          <button type="button" class="die-btn jsw-die" data-die="20">d20</button>
+          <button type="button" class="die-btn jsw-die" data-die="100">d100</button>
         </div>
-        <button type="button" id="roll-btn" class="jsw-btn">Roll</button>
-      </div>
+        <div class="pool-line" id="pool"></div>
 
-      <div class="quick-line">
-        <button type="button" class="jsw-btn jsw-btn--ghost" id="adv-btn" title="2d20 keep highest, plus modifier">Advantage</button>
-        <button type="button" class="jsw-btn jsw-btn--ghost" id="dis-btn" title="2d20 keep lowest, plus modifier">Disadvantage</button>
-        <button type="button" class="jsw-btn jsw-btn--ghost" id="stats-btn" title="4d6 keep highest 3 — classic ability score"><span class="jsw-formula">4d6</span> drop lowest</button>
-        <button type="button" class="jsw-btn jsw-btn--ghost" id="clear-pool">Clear pool</button>
-      </div>
-      <p class="err" id="err-msg" role="alert"></p>
-    </div>
+        <div class="roll-controls">
+          <div class="jsw-field">
+            <label for="modifier">Modifier</label>
+            <input type="number" id="modifier" class="jsw-input" value="0" step="1">
+          </div>
+          <button type="button" id="roll-btn" class="jsw-btn">Roll</button>
+        </div>
 
-    <!-- RESULT -->
-    <div class="jsw-tool__panel">
-      <div class="jsw-result" role="status" aria-live="polite">
-        <span class="jsw-label" id="result-label">Result</span>
-        <span class="jsw-result__value" id="result-total">&mdash;</span>
-        <span class="jsw-result__detail jsw-formula" id="result-notation">Tap some dice and hit Roll.</span>
+        <div class="quick-line">
+          <button type="button" class="jsw-btn jsw-btn--ghost" id="adv-btn" title="2d20 keep highest, plus modifier">Advantage</button>
+          <button type="button" class="jsw-btn jsw-btn--ghost" id="dis-btn" title="2d20 keep lowest, plus modifier">Disadvantage</button>
+          <button type="button" class="jsw-btn jsw-btn--ghost" id="stats-btn" title="4d6 keep highest 3 — classic ability score"><span class="jsw-formula">4d6</span> drop lowest</button>
+          <button type="button" class="jsw-btn jsw-btn--ghost" id="clear-pool">Clear pool</button>
+        </div>
+
+        <details class="notation-drawer" id="notation-drawer">
+          <summary>Type custom notation (<span class="jsw-formula">3d6+2</span>, <span class="jsw-formula">4d6kh3</span>)</summary>
+          <div class="notation-drawer-body">
+            <div class="jsw-field">
+              <label for="notation">Dice notation</label>
+              <input type="text" id="notation" class="jsw-input jsw-input--num" placeholder="3d6+2 &middot; 4d6kh3 &middot; 2d20kl1" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+        </details>
+
+        <p class="err" id="err-msg" role="alert"></p>
       </div>
-      <div class="dice-out" id="dice-out"></div>
     </div>
 
     <!-- HISTORY -->
@@ -312,6 +324,15 @@ d.setAttribute('data-theme',t)})();
       <a class="xlink" href="/tabletop/initiative-tracker/">
         Rolled initiative? Track the turn order &rarr;
       </a>
+    </div>
+
+    <div class="jsw-tool__panel jsw-book-bridge">
+      <div class="jsw-book-bridge__copy">
+        <span class="jsw-kicker">Between sessions &middot; Free Chapter One</span>
+        <h2>Overlayed Echoes</h2>
+        <p>Built by J.S. Warden &mdash; a dark LitRPG about five friends whose tabletop campaign turns physically real. Read Chapter One free (also on Kindle Unlimited).</p>
+      </div>
+      <a class="jsw-btn jsw-btn--ghost" href="/books/overlayed-echoes-preview/">Read Chapter One free &rarr;</a>
     </div>
 
   <!-- AT A GLANCE (P2-c) -->
@@ -493,7 +514,7 @@ d.setAttribute('data-theme',t)})();
   </div>
 </footer>
 
-  <script src="script.js?v=295e83153b" defer></script>
+  <script src="script.js?v=2449d65caa" defer></script>
   <script src="../kinetic.js?v=ffe4b73997" defer></script>
   <script src="/js/ga4-events.js?v=c398073a2c" defer></script>
 </body>

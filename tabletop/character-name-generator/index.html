@@ -206,7 +206,7 @@ d.setAttribute('data-theme',t)})();
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/css/tool-bridge.css?v=a93e6e1806">
 <link rel="stylesheet" href="/css/pages/tabletop-tool.css?v=5ca22a43cf">
-<link rel="stylesheet" href="/css/pages/kept-generators.css?v=bf10455c76">
+<link rel="stylesheet" href="/css/pages/kept-generators.css?v=167de77a54">
 </head>
 <body>
 <a class="jsw-skip" href="#main">Skip to content</a>
@@ -232,7 +232,7 @@ d.setAttribute('data-theme',t)})();
   </div>
 </header>
 
-  <div class="studio-tool jsw-wrap">
+  <div class="studio-tool jsw-wrap name-gen-page">
 <main class="jsw-main" id="main" tabindex="-1">
 
     <header class="jsw-page-head jsw-page-head--compact">
@@ -264,6 +264,13 @@ d.setAttribute('data-theme',t)})();
         </div>
         <button type="button" id="generate" class="jsw-btn">Generate <span class="jsw-num">6</span> more</button>
       </div>
+      <div class="style-chips" role="group" aria-label="Quick style filter">
+        <button type="button" class="style-chip" data-style="any" aria-pressed="true">Any</button>
+        <button type="button" class="style-chip" data-style="flowing" aria-pressed="false">Flowing</button>
+        <button type="button" class="style-chip" data-style="harsh" aria-pressed="false">Guttural</button>
+        <button type="button" class="style-chip" data-style="short" aria-pressed="false">Short</button>
+        <button type="button" class="style-chip" data-style="noble" aria-pressed="false">Noble</button>
+      </div>
       <div class="jsw-result gen-stage" id="result-stage" aria-live="polite"></div>
       <div class="result-actions">
         <button type="button" class="jsw-btn jsw-btn--ghost" id="copy-btn">Copy</button>
@@ -274,7 +281,7 @@ d.setAttribute('data-theme',t)})();
     <!-- KEPT -->
     <div class="jsw-tool__panel">
       <div class="kept-head">
-        <div class="role">Kept</div>
+        <div class="role">Kept <span class="kept-count" id="kept-count">(0)</span></div>
         <button type="button" id="clear-kept" class="jsw-btn jsw-btn--small jsw-btn--danger">Clear</button>
       </div>
       <div id="kept-list" class="jsw-results"></div>
@@ -282,6 +289,15 @@ d.setAttribute('data-theme',t)})();
       <a class="xlink" href="/tabletop/npc-generator/">
         Need the whole person, not just the name? Generate an NPC &rarr;
       </a>
+    </div>
+
+    <div class="jsw-tool__panel jsw-book-bridge">
+      <div class="jsw-book-bridge__copy">
+        <span class="jsw-kicker">Need characters with secrets of their own?</span>
+        <h2>Ebonspire Chronicles</h2>
+        <p>Built by J.S. Warden &mdash; dark fantasy detective noir set in a vertical city carved into a dead volcano. Read Chapter One free, no signup.</p>
+      </div>
+      <a class="jsw-btn jsw-btn--ghost" href="/books/ebonspire-chronicles-preview/">Read Chapter One free &rarr;</a>
     </div>
 
   <!-- AT A GLANCE (P2-c) -->
@@ -398,9 +414,14 @@ d.setAttribute('data-theme',t)})();
   <section class="jsw-section net-band">
     <h2 class="section-title">More from J.S. Warden<span class="rule"></span></h2>
     <div class="net-rows">
-      <a class="glass-lite anatomy-row" href="/books/">
-        <div class="ix">JSW</div>
-        <div class="lbl"><h3>Books by J.S. Warden</h3><p>Ebonspire Chronicles and Overlayed Echoes</p></div>
+      <a class="glass-lite anatomy-row" href="/books/ebonspire-chronicles-preview/">
+        <div class="ix">EC</div>
+        <div class="lbl"><h3>Ebonspire Chronicles</h3><p>Dark fantasy detective noir &mdash; Read Chapter One free &rarr;</p></div>
+        <code>&rarr;</code>
+      </a>
+      <a class="glass-lite anatomy-row" href="/books/overlayed-echoes-preview/">
+        <div class="ix">OE</div>
+        <div class="lbl"><h3>Overlayed Echoes</h3><p>Dark LitRPG where tabletop becomes real &mdash; Read Chapter One free &rarr;</p></div>
         <code>&rarr;</code>
       </a>
     </div>
@@ -448,7 +469,7 @@ d.setAttribute('data-theme',t)})();
   </div>
 </footer>
 
-  <script src="script.js?v=911adc986d" defer></script>
+  <script src="script.js?v=9ba96f1b7a" defer></script>
   <script src="../kinetic.js?v=ffe4b73997" defer></script>
   <script src="/js/ga4-events.js?v=c398073a2c" defer></script>
   <script src="/js/migrate-import.js?v=3bf55fbeb9" defer></script>

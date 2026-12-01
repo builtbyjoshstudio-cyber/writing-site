@@ -73,3 +73,47 @@
   .studio-tool .gen-bar .jsw-field { flex: 1 1 100%; }
   .studio-tool .gen-stage .rk { flex-basis: 100%; }
 }
+
+/* Character Name Generator specific UX upgrades (scoped to .name-gen-page so Loot/Plot Hook/Tavern stay untouched) */
+.name-gen-page .copied { color: var(--success) !important; border-color: var(--success) !important; }
+.name-gen-page .jsw-btn { min-height: 44px; }
+.name-gen-page .kept-count { font-family: var(--font-numeric); color: var(--accent); font-size: .95em; }
+
+.name-gen-page .style-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.name-gen-page .style-chip {
+  min-height: 44px; padding: 8px 14px; cursor: pointer;
+  border: 1px solid var(--line-strong); border-radius: var(--radius);
+  background: var(--bg-sunk); color: var(--text);
+  font-family: var(--font-label); font-size: var(--label-size); font-weight: var(--label-weight);
+  letter-spacing: calc(var(--label-tracking) * .4); text-transform: uppercase;
+}
+.name-gen-page .style-chip:hover { border-color: var(--accent); color: var(--heading); }
+.name-gen-page .style-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: var(--label-weight-strong); }
+
+.name-gen-page .name-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; align-items: center;
+  border-bottom: 1px solid var(--line); padding: 2px 0;
+}
+.name-gen-page .name-row:last-child { border-bottom: 0; }
+.name-gen-page .gen-stage .name-row button.result-line.pickable { border-bottom: 0; padding: 8px 4px; gap: 10px; }
+.name-gen-page .gen-stage .name-row button.result-line.pickable.picked { padding-left: 10px; }
+.name-gen-page .row-keep.is-kept { border-color: var(--success); color: var(--success); }
+
+.name-gen-page .jsw-book-bridge { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; border-color: var(--accent-line); }
+.name-gen-page .jsw-book-bridge__copy { flex: 1 1 260px; min-width: 0; }
+.name-gen-page .jsw-book-bridge__copy h2 { margin: 6px 0 8px; font-size: 1.35rem; color: var(--heading); }
+.name-gen-page .jsw-book-bridge__copy p { margin: 0; color: var(--text); max-width: 56ch; }
+.name-gen-page .jsw-book-bridge .jsw-btn { min-height: 44px; flex: 0 0 auto; }
+
+@media (max-width: 680px) {
+  .name-gen-page .jsw-page-head--compact { padding-top: 14px; padding-bottom: 12px; }
+  .name-gen-page .jsw-page-head__meta { margin-bottom: 8px; }
+  .name-gen-page .jsw-divider { margin: 8px 0; }
+  .name-gen-page .jsw-page-head + .jsw-tool__panel { margin-top: 12px; }
+  .name-gen-page .jsw-tool__panel { padding: 14px; }
+  .name-gen-page .gen-bar { gap: 8px; margin-bottom: 10px; }
+  .name-gen-page .style-chips { gap: 6px; margin-bottom: 10px; }
+  .name-gen-page .style-chip { padding: 8px 11px; }
+  .name-gen-page .gen-stage .rk { flex: 0 0 auto; }
+  .name-gen-page .gen-stage .rv { flex: 1 1 auto; }
+}

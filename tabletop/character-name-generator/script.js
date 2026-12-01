@@ -27,8 +27,10 @@ document.addEventListener("DOMContentLoaded", function () {
   var copyBtn  = document.getElementById("copy-btn");
   var keepBtn  = document.getElementById("keep-btn");
   var keptList = document.getElementById("kept-list");
+  var keptCount = document.getElementById("kept-count");
   var clearBtn = document.getElementById("clear-kept");
   var styleSel = document.getElementById("style-select");
+  var styleChips = document.querySelectorAll(".style-chip");
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (ch) {
@@ -45,13 +47,21 @@ document.addEventListener("DOMContentLoaded", function () {
     return Math.floor(Math.random() * n);
   }
   function pick(arr) { return arr[rnd(arr.length)]; }
-  function copyText(text, btn) {
+  function flashBtn(btn, msg, ok) {
+    if (!btn) return;
+    if (!btn.getAttribute("data-label")) btn.setAttribute("data-label", btn.textContent);
+    if (btn._flashT) clearTimeout(btn._flashT);
+    btn.classList.toggle("copied", !!ok);
+    btn.textContent = msg;
+    btn._flashT = setTimeout(function () {
+      btn.classList.remove("copied");
+      btn.textContent = btn.getAttribute("data-label");
+    }, 1200);
+  }
+  function copyText(text, btn, flashMsg) {
     function flash(ok) {
       if (!ok) return;
-      if (!btn.getAttribute("data-label")) btn.setAttribute("data-label", btn.textContent);
-      if (btn._flashT) clearTimeout(btn._flashT);
-      btn.classList.add("copied"); btn.textContent = "Copied ✓";
-      btn._flashT = setTimeout(function () { btn.classList.remove("copied"); btn.textContent = btn.getAttribute("data-label"); }, 1200);
+      flashBtn(btn, flashMsg || "Copied ✓", true);
     }
     function fallback(t) {
       var ta = document.createElement("textarea");
@@ -132,14 +142,32 @@ document.addEventListener("DOMContentLoaded", function () {
   pickStatus.setAttribute("role", "status");
   document.querySelector(".result-actions").appendChild(pickStatus);
 
+  var kept = loadKept();
+
   function render() {
-    var html = '<span class="stage-label">Six names — pick one, then Copy or Keep</span>';
+    var html = '<span class="stage-label">Six names — pick one, or copy &amp; keep any row</span>';
     batch.forEach(function (n, i) {
-      html += '<button type="button" class="result-line pickable' + (n === current ? " picked" : "") + '" data-i="' + i + '">' +
+      var isKept = kept.indexOf(n) > -1;
+      html += '<div class="name-row">' +
+        '<button type="button" class="result-line pickable' + (n === current ? " picked" : "") + '" data-i="' + i + '">' +
         '<span class="rk">' + (n === current ? "● picked" : "name") + '</span>' +
-        '<span class="rv' + (i === 0 ? " big" : "") + '">' + esc(n) + "</span></button>";
+        '<span class="rv' + (n === current ? " big" : "") + '">' + esc(n) + "</span></button>" +
+        '<button type="button" class="k-btn row-act" data-row-copy="' + i + '" aria-label="Copy ' + esc(n) + '" title="Copy">&#10697;</button>' +
+        '<button type="button" class="k-btn row-act row-keep' + (isKept ? " is-kept" : "") + '" data-row-keep="' + i + '" aria-pressed="' + (isKept ? "true" : "false") + '" aria-label="Keep ' + esc(n) + '" title="Keep">' + (isKept ? "&#10003;" : "+") + "</button>" +
+        "</div>";
     });
     stage.innerHTML = html;
+  }
+
+  function refreshRowKeepStates() {
+    var btns = stage.querySelectorAll("[data-row-keep]");
+    for (var b = 0; b < btns.length; b++) {
+      var idx = parseInt(btns[b].getAttribute("data-row-keep"), 10);
+      var on = kept.indexOf(batch[idx]) > -1;
+      btns[b].classList.toggle("is-kept", on);
+      btns[b].setAttribute("aria-pressed", on ? "true" : "false");
+      btns[b].textContent = on ? "✓" : "+";
+    }
   }
 
   // in-place selection — no re-render, so the aria-live stage doesn't re-announce all six names
@@ -151,12 +179,20 @@ document.addEventListener("DOMContentLoaded", function () {
       var on = parseInt(rows[r].getAttribute("data-i"), 10) === i;
       rows[r].classList.toggle("picked", on);
       rows[r].querySelector(".rk").textContent = on ? "● picked" : "name";
+      rows[r].querySelector(".rv").classList.toggle("big", on);
     }
     pickStatus.textContent = "Picked " + current;
   }
 
+  function syncStyleChips() {
+    styleChips.forEach(function (c) {
+      c.setAttribute("aria-pressed", c.getAttribute("data-style") === styleSel.value ? "true" : "false");
+    });
+  }
+
   function generate() {
     var style = styleSel.value;
+    syncStyleChips();
     batch = [];
     var seen = {};
     while (batch.length < 6) {
@@ -169,7 +205,35 @@ document.addEventListener("DOMContentLoaded", function () {
     render();
   }
 
+  function keepName(name, triggerBtn) {
+    if (!name) return;
+    if (kept.indexOf(name) > -1) {
+      flashBtn(triggerBtn, triggerBtn === keepBtn ? "Already kept" : "✓", true);
+      pickStatus.textContent = name + " is already in Kept";
+      return;
+    }
+    kept.unshift(name);
+    if (kept.length > MAX_KEPT) kept.length = MAX_KEPT;
+    saveKept();
+    renderKept();
+    refreshRowKeepStates();
+    if (triggerBtn === keepBtn) flashBtn(keepBtn, "Kept ✓", true);
+    pickStatus.textContent = "Kept " + name;
+  }
+
   stage.addEventListener("click", function (e) {
+    var c = e.target.closest("[data-row-copy]");
+    if (c) {
+      var ci = parseInt(c.getAttribute("data-row-copy"), 10);
+      if (batch[ci]) copyText(batch[ci], c, "✓");
+      return;
+    }
+    var k = e.target.closest("[data-row-keep]");
+    if (k) {
+      var ki = parseInt(k.getAttribute("data-row-keep"), 10);
+      if (batch[ki]) keepName(batch[ki], k);
+      return;
+    }
     var row = e.target.closest("[data-i]");
     if (!row) return;
     selectRow(parseInt(row.getAttribute("data-i"), 10));
@@ -177,10 +241,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
   genBtn.addEventListener("click", generate);
   styleSel.addEventListener("change", generate);
+  styleChips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      styleSel.value = chip.getAttribute("data-style") || "any";
+      generate();
+    });
+  });
   copyBtn.addEventListener("click", function () { if (current) copyText(current, copyBtn); });
 
   // ---------- kept list ----------
-  var kept = loadKept();
   function loadKept() {
     try {
       var k = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
@@ -191,6 +260,7 @@ document.addEventListener("DOMContentLoaded", function () {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(kept)); } catch (e) {}
   }
   function renderKept() {
+    if (keptCount) keptCount.textContent = "(" + kept.length + ")";
     if (!kept.length) {
       keptList.innerHTML = '<div class="empty-note">Nothing kept yet — the name you half-liked three clicks ago is gone forever. Keep the good ones.</div>';
       return;
@@ -202,10 +272,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }).join("");
   }
   keepBtn.addEventListener("click", function () {
-    if (!current || kept.indexOf(current) > -1) return;
-    kept.unshift(current);
-    if (kept.length > MAX_KEPT) kept.length = MAX_KEPT;
-    saveKept(); renderKept();
+    keepName(current, keepBtn);
   });
   keptList.addEventListener("click", function (e) {
     var c = e.target.closest("[data-copy]");
@@ -213,14 +280,14 @@ document.addEventListener("DOMContentLoaded", function () {
     var d = e.target.closest("[data-del]");
     if (d) {
       kept.splice(parseInt(d.getAttribute("data-del"), 10), 1);
-      saveKept(); renderKept();
+      saveKept(); renderKept(); refreshRowKeepStates();
     }
   });
   clearBtn.addEventListener("click", function () {
     if (!kept.length) return;
     if (!window.confirm("Clear all kept names?")) return;
     kept = [];
-    saveKept(); renderKept();
+    saveKept(); renderKept(); refreshRowKeepStates();
   });
 
   generate();   // action-first: the page loads already rolled

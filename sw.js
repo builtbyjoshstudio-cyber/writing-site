@@ -29,7 +29,7 @@
    ========================================================= */
 (function () {
   'use strict';
-  var CACHE_VERSION = '6b89e36dcbeb';
+  var CACHE_VERSION = '3aef568b5b82';
   var PAGES = 'jsw-pages-' + CACHE_VERSION;
   var ASSETS = 'jsw-assets-' + CACHE_VERSION;
 
@@ -74,12 +74,12 @@
       "/tabletop/character-name-generator/styles.css?v=6d2448c243",
       "/css/tool-bridge.css?v=a93e6e1806",
       "/css/pages/tabletop-tool.css?v=5ca22a43cf",
-      "/css/pages/kept-generators.css?v=bf10455c76",
-      "/tabletop/character-name-generator/script.js?v=911adc986d",
+      "/css/pages/kept-generators.css?v=167de77a54",
+      "/tabletop/character-name-generator/script.js?v=9ba96f1b7a",
       "/js/migrate-import.js?v=3bf55fbeb9",
       "/tabletop/dice-roller/styles.css?v=2c4cc1a9da",
-      "/css/pages/dice-roller.css?v=13715f9dbd",
-      "/tabletop/dice-roller/script.js?v=295e83153b",
+      "/css/pages/dice-roller.css?v=7dc23e06d7",
+      "/tabletop/dice-roller/script.js?v=2449d65caa",
       "/tabletop/initiative-tracker/styles.css?v=c9bb3dac43",
       "/css/pages/initiative-tracker.css?v=c979b8b1ae",
       "/tabletop/initiative-tracker/script.js?v=6e3a2cf31c",
