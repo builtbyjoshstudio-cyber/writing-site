@@ -38,6 +38,116 @@
 .jsw-sample-end h2 { margin: 0; }
 .jsw-fineprint { font-size: .85em; color: var(--text-muted); }
 
+/* ---- wide 2-column book preview hero & comfortable reading column ---- */
+.jsw-article.jsw-preview--wide {
+  max-width: 980px;
+  padding: clamp(28px, 5vw, 56px) clamp(18px, 4.5vw, 56px);
+}
+.jsw-preview-hero {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: start;
+}
+.jsw-preview-hero__cover .jsw-cover {
+  display: block;
+  width: 100%;
+}
+.jsw-preview-hero__cover .jsw-cover img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1.6;
+  object-fit: cover;
+}
+.jsw-preview-hero__body {
+  --stack: 18px;
+  min-width: 0;
+}
+.jsw-preview-hero__body .jsw-page-head {
+  margin-bottom: 0;
+}
+.jsw-preview-hero__body .jsw-page-head .jsw-kicker {
+  margin-bottom: 12px;
+  font-size: .75rem;
+  letter-spacing: calc(var(--label-tracking) * .6);
+}
+.jsw-preview-hero__body .jsw-page-head h1 {
+  margin-bottom: 16px;
+}
+.jsw-preview-hero__body .jsw-page-head .jsw-divider {
+  margin-bottom: 14px;
+}
+.jsw-preview-hero__body .jsw-pullquote {
+  padding: 14px 0;
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+}
+.jsw-preview-hero__body .jsw-lede {
+  font-size: 1.06em;
+  max-width: none;
+}
+@media (max-width: 819px) {
+  .jsw-preview-hero {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+  .jsw-preview-hero__cover {
+    width: 100%;
+    max-width: 200px;
+    margin: 0 auto;
+  }
+}
+
+.jsw-preview-ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.jsw-preview-ctas__primary {
+  display: flex;
+}
+.jsw-preview-ctas__primary .jsw-btn {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+.jsw-preview-ctas__secondary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.jsw-preview-ctas__secondary .jsw-btn {
+  flex: 1 1 auto;
+  justify-content: center;
+  text-align: center;
+  padding: 12px 12px;
+  font-size: .75rem;
+  letter-spacing: calc(var(--label-tracking) * .32);
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .jsw-preview-ctas__secondary .jsw-btn {
+    white-space: normal;
+  }
+}
+
+.jsw-preview--wide .jsw-reader-rule {
+  margin: 44px 0 8px;
+}
+.jsw-preview-reading {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 clamp(0px, 3.5vw, 48px);
+}
+.jsw-preview-reading .jsw-prose {
+  max-width: 68ch;
+  margin: 0 auto;
+}
+@media (max-width: 640px) {
+  .jsw-preview-reading {
+    padding: 0;
+  }
+}
+
 /* ---- Fixed book page: Overlayed Echoes (candlelit umber, painterly grain, organic neuro-glitch accents) ---- */
 [data-theme="echoes"] .jsw-preview {
   position: relative;

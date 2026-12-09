@@ -29,7 +29,7 @@
    ========================================================= */
 (function () {
   'use strict';
-  var CACHE_VERSION = '2face14d1959';
+  var CACHE_VERSION = '5d07a69c2942';
   var PAGES = 'jsw-pages-' + CACHE_VERSION;
   var ASSETS = 'jsw-assets-' + CACHE_VERSION;
 
@@ -114,7 +114,7 @@
       "/fonts/archivo/archivo-latin-600-normal.woff2",
       "/fonts/archivo/archivo-latin-700-normal.woff2",
       "/fonts/archivo/archivo-latin-800-normal.woff2",
-      "/css/pages/books.css?v=c6c66249b6",
+      "/css/pages/books.css?v=3bb9e61a54",
       "/css/pages/post.css?v=59dfb10ef4",
       "/css/pages/writing.css?v=18f59a813e"
   ];
