@@ -16,7 +16,7 @@
 
 - [J.S. Warden — Dark LitRPG & Fantasy Noir](https://writing.builtbyjoshstudio.com/): Dark LitRPG and fantasy noir by J.S. Warden — explore Overlayed Echoes, Ebonspire Chronicles, field dispatches, and free browser tabletop tools.
   - Summary: Home hub for both fiction series, recovered in-world field dispatches, character profiles, and the free browser tabletop tool suite.
-- [Books by J.S. Warden — LitRPG & Dark Fantasy Noir](https://writing.builtbyjoshstudio.com/books/): Books by J.S. Warden: Overlayed Echoes (dark LitRPG) and Ebonspire Chronicles (dark fantasy noir) — on Kindle Unlimited, with free Chapter One samples.
+- [Books by J.S. Warden — LitRPG & Dark Fantasy Noir](https://writing.builtbyjoshstudio.com/books/): Books by J.S. Warden: Overlayed Echoes (LitRPG, Kindle Unlimited) and The Ebonspire Chronicles Complete Edition (dark fantasy noir) — free samples.
   - Summary: Full catalog page with verified edition details, ISBNs, free Chapter One sample links, book trailer, and series FAQ. *Overlayed Echoes* and *Ebonspire Chronicles* are completely separate worlds with no shared characters or storylines.
 - [Free Tabletop RPG Tools · J.S. Warden](https://writing.builtbyjoshstudio.com/tabletop/): Free, ad-free tabletop tools — trackers, rollers, a campaign journal, and generators for names, NPCs, taverns, hooks, and loot. No signup, in-browser.
   - Summary: System-agnostic tabletop suite grouped into Run the Table utilities and mid-session Generators. Runs locally and works offline once cached by the service worker.
@@ -37,15 +37,16 @@
 - **Official Book Trailer:** https://www.youtube.com/watch?v=eYsgdcggow0 (`PT52S`)
 - **Note on Audiobook:** An audiobook of the original shorter edition exists on Amazon; the current edition is an expanded full-length novel, and an expanded-edition audiobook has not been decided yet.
 
-### 2. Ebonspire Chronicles (Book 1)
+### 2. The Ebonspire Chronicles (Complete Edition — Part One + Part Two: Blue Ruin, unabridged)
 - **Genres:** Dark Fantasy, Noir Detective Fiction, Urban Fantasy
-- **Published:** 2026-07-10 | **Length:** 294 pages | **Kindle Unlimited:** Free to read on KU
+- **Published:** 2026-12-09 | **Length:** 438 pages | **Kindle Unlimited:** Not enrolled in KU (non-exclusive)
 - **Formats & Verified Identifiers:**
-  - Kindle (`$7.99`, Amazon: https://www.amazon.com/dp/B0H8BRT4NF)
-  - Paperback (`$14.99`, ISBN `979-8186602613`, Amazon: https://www.amazon.com/dp/B0H8BH8BPZ)
-  - Hardcover (`$25.99`, ISBN `979-8186608318`, Amazon: https://www.amazon.com/dp/B0H8C6YPGD)
-- **Free Chapter One Sample:** [Ebonspire Chronicles — Free Ch. 1 Sample | Dark Fantasy Noir](https://writing.builtbyjoshstudio.com/books/ebonspire-chronicles-preview/) (`Chapter One: Blood in the Rain`, downloadable PDF sample included, no signup required)
-- **Series Continuity:** Standalone dark fantasy noir setting in Ebonspire, a vertical city carved into a dead volcano; separate universe from *Overlayed Echoes*.
+  - Direct DRM-Free EPUB (`$5.49`, Gumroad: https://tynkrtoolsco.gumroad.com/l/ebonspire-chronicles)
+  - Kindle eBook (`$5.49`, non-exclusive, Amazon: https://www.amazon.com/dp/B0HTSHQ59N)
+  - Paperback (`$16.99`, ISBN `979-8150692787`, Amazon: https://www.amazon.com/dp/B0HVFK6VSJ)
+  - Hardcover (`$27.99`, ISBN `979-8150698611`, Amazon: https://www.amazon.com/dp/B0HVFSC8MX)
+- **Free Chapter One Sample:** [Ebonspire Chronicles — Free Ch. 1 Sample | Dark Fantasy Noir](https://writing.builtbyjoshstudio.com/books/ebonspire-chronicles-preview/) (`Chapter One: Blood in the Rain`, no signup required)
+- **Series Continuity:** Complete Edition combining Part One and *Part Two: Blue Ruin* unabridged, set in Ebonspire (a vertical city carved into a dead volcano); separate universe from *Overlayed Echoes*.
 
 ## Overlayed Echoes Characters
 

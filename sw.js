@@ -29,7 +29,7 @@
    ========================================================= */
 (function () {
   'use strict';
-  var CACHE_VERSION = 'c19fbc4572db';
+  var CACHE_VERSION = '2face14d1959';
   var PAGES = 'jsw-pages-' + CACHE_VERSION;
   var ASSETS = 'jsw-assets-' + CACHE_VERSION;
 
@@ -61,13 +61,13 @@
       "/assets/icons/icon-192.png",
       "/css/pages/home.css?v=8a25d1c160",
       "/tabletop/kinetic.js?v=ffe4b73997",
-      "/js/ga4-events.js?v=c398073a2c",
+      "/js/ga4-events.js?v=0291463b1f",
       "/images/books/thumbs/overlayed-echoes-cover-600.webp",
       "/images/books/thumbs/overlayed-echoes-cover-600.jpg",
       "/images/books/thumbs/overlayed-echoes-cover-200.webp",
       "/images/books/thumbs/overlayed-echoes-cover-200.jpg",
-      "/images/books/thumbs/ebonspire-chronicles-front-cover-200.webp",
-      "/images/books/thumbs/ebonspire-chronicles-front-cover-200.jpg",
+      "/images/books/thumbs/the-ebonspire-chronicles-complete-cover-200.webp",
+      "/images/books/thumbs/the-ebonspire-chronicles-complete-cover-200.jpg",
       "/css/studio/tokens.css?v=f58e0d92c0",
       "/css/studio/components.css?v=09a4d9f402",
       "/css/studio/tools.css?v=76acb59400",

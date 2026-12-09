@@ -148,6 +148,34 @@
     });
   });
 
+  // -- 1d. Gumroad outbound clicks (direct DRM-free EPUB checkout on Gumroad)
+  document.addEventListener('click', function (e) {
+    const link = e.target.closest('a');
+    if (!link || !link.href) return;
+    if (link.href.indexOf('gumroad.com') === -1) return;
+    if (typeof gtag !== 'function') return;
+    const m = link.href.match(/gumroad\.com\/l\/([\w-]+)/);
+    const key = link.getAttribute('data-checkout');
+    const config = key && window.CHECKOUT_CONFIG && window.CHECKOUT_CONFIG[key];
+    const itemName = link.getAttribute('data-item-name') || (config ? config.name : '');
+    const rawPrice = link.getAttribute('data-item-price') || (config ? config.price : '');
+    const value = parseFloat(rawPrice) || 0;
+    const ctaPos = link.closest('.sample-end') ? 'end' : (link.closest('.jsw-preview') ? 'hero' : 'catalog');
+    gtag('event', 'gumroad_click', {
+      link_url: link.href,
+      link_domain: 'gumroad.com',
+      product_slug: m ? m[1] : '',
+      item_name: itemName,
+      value: value,
+      currency: 'USD',
+      source_page: window.location.pathname,
+      cta_position: ctaPos,
+      link_text: (link.innerText || '').trim().substring(0, 100),
+      outbound: true,
+      transport_type: 'beacon'
+    });
+  });
+
   // -- 2 + 3. Lemon Squeezy: begin_checkout + purchase -----------------------
   // LS uses the documented LemonSqueezy.Setup({ eventHandler }) callback API
   // (NOT a DOM event). __ga4SetupLemonSqueezy() below polls until the lemon.js
