@@ -36,18 +36,13 @@ jobs:
       - name: Check the build
         run: python -I .github/build_sw.py --check .
 
-  deploy:
-    name: Deploy to GitHub Pages
+  build:
+    name: Build Pages artifact
     needs: check
     if: github.event_name != 'pull_request' && vars.PAGES_ENABLED == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read      # job permissions replace the workflow's: without this, checkout fails on a private repo
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: Collect the site (committed files only; repo tooling is export-ignore in .gitattributes)
@@ -56,6 +51,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: github.event_name != 'pull_request' && vars.PAGES_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
 
