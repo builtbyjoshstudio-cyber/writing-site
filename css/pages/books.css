@@ -351,3 +351,63 @@
 }
 .jsw-content-note p { margin: 0; color: var(--text-muted); font-size: .95em; }
 .jsw-content-note strong { color: var(--heading); }
+
+/* ---- World & Cast entity pages (tokens only) ---- */
+.jsw-scene-banner {
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg-sunk);
+  overflow: hidden;
+}
+.jsw-scene-banner img { display: block; width: 100%; height: auto; }
+.jsw-scene-banner figcaption {
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-raised);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: calc(var(--label-tracking) * .45);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.jsw-dossier-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-left: 3px solid var(--accent);
+}
+.jsw-dossier-card__meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight-strong);
+  letter-spacing: calc(var(--label-tracking) * .5);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.jsw-dossier-card__link {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight-strong);
+  letter-spacing: calc(var(--label-tracking) * .45);
+  text-transform: uppercase;
+}
+
+.jsw-entity-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: .95em;
+}
+.jsw-entity-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
