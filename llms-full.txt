@@ -7,7 +7,9 @@
 - **Author:** J.S. Warden is the fiction pen name of Josh, creator of **Built by Josh Studio LLC** (`https://builtbyjoshstudio.com/llms.txt`).
 - **Verified Profiles:**
   - Studio About: https://builtbyjoshstudio.com/about.html
-  - Amazon Author Page: https://www.amazon.com/stores/author/B0FPQ3RWWF
+  - Amazon Author: https://www.amazon.com/author/j.s.warden_books
+  - Amazon Author Store: https://www.amazon.com/stores/author/B0FPQ3RWWF
+  - Goodreads Author: https://www.goodreads.com/author/show/58950954.J_S_Warden
   - YouTube: https://www.youtube.com/@TalesofInkShadowsStudio
   - Contact: `support@builtbyjoshstudio.com`
 - **Privacy & Browser Architecture:** Every tabletop tool under https://writing.builtbyjoshstudio.com/tabletop/ is free, ad-free, requires no signup, runs completely client-side in HTML/CSS/vanilla JS, and stores state only in browser `localStorage` on the user's device. Nothing entered is uploaded to any server. Privacy Policy canonical: `https://builtbyjoshstudio.com/privacy.html` (local mirror at https://writing.builtbyjoshstudio.com/privacy/).
@@ -41,6 +43,7 @@
 
 ### 2. The Ebonspire Chronicles (Complete Edition — Part One + Part Two: Blue Ruin, unabridged)
 - **Canonical Hub:** https://writing.builtbyjoshstudio.com/books/ebonspire-chronicles/
+- **Goodreads:** https://www.goodreads.com/book/show/268848661-the-ebonspire-chronicles
 - **Author:** J.S. Warden (also printed as `J. S. Warden` in the paperback interior; pen name of Josh) | **Publisher:** Built by Josh Studio LLC
 - **Epigraph:** `"Contain the anomaly." — From the Founding Charter of Ebonspire`
 - **Genres:** Dark Fantasy, Noir Detective Fiction, Urban Fantasy

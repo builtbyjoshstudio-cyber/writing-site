@@ -5,7 +5,7 @@
 ## About & Authority
 
 - **Author:** J.S. Warden is the fiction pen name of Josh, published by **Built by Josh Studio LLC** (`https://builtbyjoshstudio.com/llms.txt`).
-- **Official Profiles:** [About the Creator](https://builtbyjoshstudio.com/about.html) | [Amazon Author Page](https://www.amazon.com/stores/author/B0FPQ3RWWF) | [Tales of Ink & Shadows on YouTube](https://www.youtube.com/@TalesofInkShadowsStudio)
+- **Official Profiles:** [About the Creator](https://builtbyjoshstudio.com/about.html) | [Amazon Author (J.S. Warden)](https://www.amazon.com/author/j.s.warden_books) | [Amazon Author Store](https://www.amazon.com/stores/author/B0FPQ3RWWF) | [Goodreads Author](https://www.goodreads.com/author/show/58950954.J_S_Warden) | [Tales of Ink & Shadows on YouTube](https://www.youtube.com/@TalesofInkShadowsStudio)
 - **Contact:** `support@builtbyjoshstudio.com`
 - **Privacy & Tool Architecture:** All tabletop tools at `/tabletop/` are free, ad-free, require no signup, run locally in the browser, and store user data (encounters, roll histories, campaign journals, custom tables, and kept lists) only in browser `localStorage`. Nothing entered is uploaded to a server.
 - **Fuller Index:** [https://writing.builtbyjoshstudio.com/llms-full.txt](https://writing.builtbyjoshstudio.com/llms-full.txt)
@@ -14,7 +14,7 @@
 
 - [J.S. Warden — Dark LitRPG & Fantasy Noir](https://writing.builtbyjoshstudio.com/): Dark LitRPG and fantasy noir by J.S. Warden — explore Overlayed Echoes, The Ebonspire Chronicles Complete Edition, field dispatches, and free browser tabletop tools.
 - [Books by J.S. Warden — Overlayed Echoes & Ebonspire Chronicles](https://writing.builtbyjoshstudio.com/books/): Read Overlayed Echoes (LitRPG, Kindle Unlimited) & The Ebonspire Chronicles Complete Edition (dark fantasy noir, 438 pp.) by J.S. Warden. Free Ch. 1 samples.
-- [The Ebonspire Chronicles Complete Edition — J.S. Warden](https://writing.builtbyjoshstudio.com/books/ebonspire-chronicles/): Unabridged 50-chapter, 438-page Complete Edition combining Part One (22 chapters), the interlude The Broken Chord, and Part Two: Blue Ruin (28 chapters). DRM-free EPUB ($5.49 Gumroad), Kindle ($5.49 non-KU), Paperback ($16.99), Hardcover ($27.99).
+- [The Ebonspire Chronicles Complete Edition — J.S. Warden](https://writing.builtbyjoshstudio.com/books/ebonspire-chronicles/): Unabridged 50-chapter, 438-page Complete Edition combining Part One (22 chapters), the interlude The Broken Chord, and Part Two: Blue Ruin (28 chapters). DRM-free EPUB ($5.49 Gumroad), Kindle ($5.49 non-KU), Paperback ($16.99), Hardcover ($27.99), [Goodreads](https://www.goodreads.com/book/show/268848661-the-ebonspire-chronicles).
 - [Free Tabletop RPG Tools · J.S. Warden](https://writing.builtbyjoshstudio.com/tabletop/): Free, ad-free tabletop tools — trackers, rollers, a campaign journal, and generators for names, NPCs, taverns, hooks, and loot. No signup, in-browser.
 - [Field Dispatches — Overlayed Echoes by J.S. Warden](https://writing.builtbyjoshstudio.com/writing/): In-world field dispatches from Overlayed Echoes by J.S. Warden — recovered logs from five friends before, during, and after the first session.
 - [Overlayed Echoes Characters — The Five Friends | J.S. Warden](https://writing.builtbyjoshstudio.com/writing/characters/): Meet the five friends of Overlayed Echoes — Kael, Theo, Angela, Marcus, and Lena. Spoiler-light character profiles from J.S. Warden's LitRPG.
