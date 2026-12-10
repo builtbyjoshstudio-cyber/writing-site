@@ -411,3 +411,125 @@
   align-items: center;
   min-height: 44px;
 }
+
+/* ---- 3:4 character portraits & captain dossier grid (tokens only) ---- */
+.jsw-portrait-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border-left: 3px solid var(--accent);
+}
+.jsw-portrait-card__media {
+  display: block;
+  background: var(--bg-sunk);
+  border-bottom: 1px solid var(--line);
+}
+.jsw-portrait-card__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top center;
+}
+.jsw-portrait-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px 20px;
+  flex: 1;
+}
+.jsw-portrait-card__body h3 {
+  margin: 0;
+}
+.jsw-portrait-card__meta-list {
+  margin: 6px 0 0;
+  display: grid;
+  gap: 8px;
+  font-size: .92em;
+}
+.jsw-portrait-card__meta-list dt {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight-strong);
+  letter-spacing: calc(var(--label-tracking) * .45);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.jsw-portrait-card__meta-list dd {
+  margin: 2px 0 0;
+  color: var(--text);
+}
+
+.jsw-portrait-grid--captains {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 20px;
+}
+
+.jsw-portrait-hero {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+  margin-top: 24px;
+}
+.jsw-portrait-hero__media {
+  min-width: 0;
+}
+.jsw-portrait-hero .jsw-prose {
+  max-width: none;
+}
+.jsw-portrait-hero .jsw-prose > p:first-child {
+  margin-top: 0;
+}
+@media (max-width: 819px) {
+  .jsw-portrait-hero {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .jsw-portrait-hero__media {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+}
+
+.jsw-portrait-frame {
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg-sunk);
+  overflow: hidden;
+}
+.jsw-portrait-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top center;
+}
+.jsw-portrait-frame figcaption {
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-raised);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: calc(var(--label-tracking) * .45);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.jsw-portrait-dual {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+@media (max-width: 559px) {
+  .jsw-portrait-dual {
+    grid-template-columns: 1fr;
+  }
+}
