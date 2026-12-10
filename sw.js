@@ -29,7 +29,7 @@
    ========================================================= */
 (function () {
   'use strict';
-  var CACHE_VERSION = '5a7a6f522b33';
+  var CACHE_VERSION = '625e58315c3e';
   var PAGES = 'jsw-pages-' + CACHE_VERSION;
   var ASSETS = 'jsw-assets-' + CACHE_VERSION;
 
@@ -73,7 +73,7 @@
       "/css/studio/tools.css?v=76acb59400",
       "/tabletop/character-name-generator/styles.css?v=6d2448c243",
       "/css/tool-bridge.css?v=a93e6e1806",
-      "/css/pages/tabletop-tool.css?v=1875c154cc",
+      "/css/pages/tabletop-tool.css?v=4c04e36d14",
       "/css/pages/kept-generators.css?v=59686d21cc",
       "/tabletop/character-name-generator/script.js?v=9ba96f1b7a",
       "/js/migrate-import.js?v=3bf55fbeb9",
@@ -114,7 +114,7 @@
       "/fonts/archivo/archivo-latin-600-normal.woff2",
       "/fonts/archivo/archivo-latin-700-normal.woff2",
       "/fonts/archivo/archivo-latin-800-normal.woff2",
-      "/css/pages/books.css?v=72eb658d81",
+      "/css/pages/books.css?v=f90e198de7",
       "/css/pages/post.css?v=59dfb10ef4",
       "/css/pages/writing.css?v=18f59a813e"
   ];

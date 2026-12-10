@@ -105,8 +105,24 @@
   border-color: var(--accent-line);
 }
 .studio-tool .jsw-book-bridge__copy { flex: 1 1 260px; min-width: 0; }
-.studio-tool .jsw-book-bridge__copy h2 { margin: 6px 0 8px; font-size: 1.35rem; color: var(--heading); }
-.studio-tool .jsw-book-bridge__copy p { margin: 0; color: var(--text); max-width: 56ch; }
+.studio-tool .jsw-book-bridge__copy h2,
+.studio-tool .jsw-book-bridge__copy .jsw-book-bridge__title {
+  margin: 6px 0 8px;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  text-transform: var(--display-transform);
+  letter-spacing: var(--display-tracking);
+  line-height: var(--display-leading);
+  font-size: 1.35rem;
+  color: var(--heading);
+}
+.studio-tool .jsw-book-bridge__copy p:not(.jsw-book-bridge__title) { margin: 0; color: var(--text); max-width: 56ch; }
+.studio-tool .jsw-book-bridge__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
 .studio-tool .jsw-book-bridge .jsw-btn {
   min-height: 44px;
   flex: 0 0 auto;

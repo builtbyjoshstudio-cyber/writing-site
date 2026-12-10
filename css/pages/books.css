@@ -322,3 +322,32 @@
 @media (max-width: 520px) {
   .jsw-gallery__thumb { width: 80px; height: 45px; }
 }
+
+/* ---- Complete Edition hub helpers (tokens only) ---- */
+.jsw-epigraph {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-raised);
+  font-style: italic;
+  color: var(--heading);
+}
+.jsw-epigraph cite {
+  display: block;
+  margin-top: 6px;
+  font-style: normal;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: calc(var(--label-tracking) * .5);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.jsw-content-note {
+  margin-top: 20px;
+  padding: 16px 20px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+.jsw-content-note p { margin: 0; color: var(--text-muted); font-size: .95em; }
+.jsw-content-note strong { color: var(--heading); }
