@@ -133,3 +133,203 @@
 
 - [Free Tabletop RPG Tools: Initiative Tracker & Dice Roller](https://writing.builtbyjoshstudio.com/blog/free-tabletop-rpg-tools/): Free browser tabletop RPG tools: an initiative tracker that remembers your encounter between sessions and a full-notation dice roller. No ads, no signup.
   - Summary: Overview of the system-agnostic, local-first design philosophy behind the Initiative Tracker, Dice Roller, and companion tabletop tools, with a comparison table and FAQ.
+
+## Frequently Asked Questions
+
+### Books Hub — Overlayed Echoes & Ebonspire Chronicles
+URL: https://writing.builtbyjoshstudio.com/books/
+
+Q: What do I get if I buy the ebook on Gumroad?
+A: The DRM-free EPUB of The Ebonspire Chronicles: Complete Edition, plus a free bonus pack of 11 high-resolution character portraits from the book. The portraits come only with the Gumroad copy, not with the Kindle, paperback or hardcover editions.
+
+Q: What is included in The Ebonspire Chronicles Complete Edition?
+A: The Ebonspire Chronicles Complete Edition (published December 9, 2026) combines Part One (22 chapters: Blood in the Rain through Sunrise Over Ebonspire), the interlude The Broken Chord, and Part Two: Blue Ruin (28 chapters: Begin through What Was Left) into one unabridged 50-chapter, 438-page volume.
+
+Q: Do I need to buy Part One or Blue Ruin separately?
+A: No. The Complete Edition collects the entire Ebonspire Chronicles story — Part One and Part Two: Blue Ruin — unabridged in a single volume.
+
+Q: Is The Ebonspire Chronicles Complete Edition on Kindle Unlimited?
+A: No. The Complete Edition is non-exclusive and not enrolled in Kindle Unlimited so readers can buy a DRM-free EPUB 3 directly on Gumroad ($5.49) alongside Kindle ($5.49), paperback ($16.99), and hardcover ($27.99) on Amazon.
+
+Q: What genre is Overlayed Echoes?
+A: Overlayed Echoes is a dark LitRPG — progression fantasy with survival-horror stakes, mechanically a near-future LitRPG (also called GameLit). Set in 2045, it follows a group of lifelong friends who use mandatory neural chips to make tabletop roleplaying physically real — until something goes wrong. It is the first book of a planned five-book series.
+
+Q: What genre is Ebonspire Chronicles?
+A: The Ebonspire Chronicles is a dark fantasy detective noir. It follows an immortal, addicted detective investigating stasis-weave murders in Ebonspire — a vertical city carved into a dead volcano, where the victims aren't dead, they're trapped inside. The Complete Edition collects Part One and Part Two: Blue Ruin unabridged.
+
+Q: Are the two series connected?
+A: No. Overlayed Echoes and Ebonspire Chronicles are completely separate worlds with no shared characters or storylines. You can start with either one.
+
+Q: Where can I read these books?
+A: Overlayed Echoes is available now on Amazon in Kindle, paperback, and hardcover, and free to read on Kindle Unlimited. The Ebonspire Chronicles Complete Edition is available now as a direct DRM-free EPUB on Gumroad ($5.49), and on Amazon in Kindle ($5.49, not in Kindle Unlimited), paperback ($16.99), and hardcover ($27.99).
+
+Q: Is there an audiobook?
+A: An audiobook of the original edition of Overlayed Echoes is available on Amazon. Note that the current edition is an expanded, full-length novel, so the audiobook covers the shorter original version. An expanded-edition audiobook has not been decided yet.
+
+Q: When does the next book come out?
+A: The Ebonspire Chronicles Complete Edition (Part One and Part Two: Blue Ruin) is out now. Book two of Overlayed Echoes is in the works, with writing planned to begin later in 2026.
+
+### The Ebonspire Chronicles Complete Edition
+URL: https://writing.builtbyjoshstudio.com/books/ebonspire-chronicles/
+
+Q: What do I get if I buy the ebook on Gumroad?
+A: The DRM-free EPUB of The Ebonspire Chronicles: Complete Edition, plus a free bonus pack of 11 high-resolution character portraits from the book. The portraits come only with the Gumroad copy, not with the Kindle, paperback or hardcover editions.
+
+Q: What is included in The Ebonspire Chronicles Complete Edition?
+A: The Ebonspire Chronicles Complete Edition (published December 9, 2026) combines Part One (22 chapters: Blood in the Rain through Sunrise Over Ebonspire), the interlude The Broken Chord, and Part Two: Blue Ruin (28 chapters: Begin through What Was Left) into one unabridged 50-chapter, 438-page volume.
+
+Q: Do I need to buy Part One or Blue Ruin separately?
+A: No. The Complete Edition collects the entire Ebonspire Chronicles story — Part One and Part Two: Blue Ruin — unabridged in a single volume.
+
+Q: Is The Ebonspire Chronicles Complete Edition on Kindle Unlimited?
+A: No. The Complete Edition is non-exclusive and not enrolled in Kindle Unlimited so readers can buy a DRM-free EPUB 3 directly on Gumroad ($5.49) alongside Kindle ($5.49), paperback ($16.99), and hardcover ($27.99) on Amazon.
+
+### Initiative Tracker
+URL: https://writing.builtbyjoshstudio.com/tabletop/initiative-tracker/
+
+Q: Does this initiative tracker work for games other than D&D?
+A: Yes. It tracks names, initiative values, hit points, rounds, and conditions — the pieces almost every tabletop RPG shares — without assuming any ruleset. Use it for D&D, Pathfinder, Call of Cthulhu, or any homebrew system.
+
+Q: Will my encounter still be here if I close the tab?
+A: Yes. The encounter saves itself in your browser's local storage on every change, so you can close the tab mid-session and pick up exactly where you left off — same combatants, same round, same turn. It stays on this device and browser; nothing is uploaded anywhere.
+
+Q: How are ties in initiative handled?
+A: Combatants with the same initiative keep the order you added them in. If your table breaks ties differently, nudge one combatant's initiative by a decimal — 15.5 sorts above 15.
+
+Q: Is this initiative tracker free?
+A: Yes — free, no ads, no signup, and it runs entirely in your browser. Nothing you enter is sent anywhere; your encounter is stored only on your own device.
+
+### Dice Roller
+URL: https://writing.builtbyjoshstudio.com/tabletop/dice-roller/
+
+Q: What dice notation does this roller support?
+A: Standard tabletop notation: NdX for dice (3d6), modifiers (+2, -1), multiple terms (2d6+1d8+3), and keep-highest or keep-lowest (4d6kh3, 2d20kl1). The quick buttons build the same expressions for you, so you never have to type if you don't want to.
+
+Q: How do I roll with advantage or disadvantage?
+A: Use the Advantage or Disadvantage button — it rolls two d20s and keeps the higher (advantage) or lower (disadvantage), then adds your modifier. That's the same as typing 2d20kh1 or 2d20kl1.
+
+Q: Are the rolls fair?
+A: Yes. Rolls use your browser's cryptographically secure random number generator when available, with an unbiased mapping to each die's faces — every face is equally likely, every roll is independent, and nothing is weighted.
+
+Q: Is this dice roller free?
+A: Yes — free, no ads, no signup, and it runs entirely in your browser. Your roll history is stored only on your own device.
+
+### Session Notes & NPC Log
+URL: https://writing.builtbyjoshstudio.com/tabletop/session-notes/
+
+Q: Where are my campaign notes stored?
+A: In your browser's local storage, on your own device. Nothing is uploaded anywhere and there's no account. That also means clearing your browser data erases them — use Back up journal now and then to download a .json copy you own, which Restore backup loads back in here, in another browser, or on another device.
+
+Q: Can I keep notes for more than one campaign?
+A: Yes. Create as many campaigns as you like and switch between them from the campaign picker — each keeps its own session log, NPC list, and loot list.
+
+Q: Can I get my notes out of the tool?
+A: Yes — one click exports the whole campaign as a Markdown file: every session entry with its date, the full NPC list, and your loot and quest items. It's plain text, so it opens anywhere and pastes cleanly into Notion, Obsidian, or a plain document. To move the whole journal to another browser or device, use Back up journal (.json) and Restore backup instead.
+
+Q: Is this campaign journal free?
+A: Yes — free, no ads, no signup, and it runs entirely in your browser. Your notes stay on your own device.
+
+### Wargame Score Tracker
+URL: https://writing.builtbyjoshstudio.com/tabletop/wargame-score-tracker/
+
+Q: Does this work for Warhammer 40,000, Age of Sigmar, or other miniature games?
+A: Yes — it's system-agnostic. It tracks the numbers nearly every miniature wargame shares: victory points by battle round, named secondary objectives you type yourself, command points, and a round counter. Nothing is tied to any publisher's missions or rules, so it works for any game, edition, or homebrew scenario.
+
+Q: Will the score survive if the tab closes mid-game?
+A: Yes. Every change saves to your browser's local storage instantly, so a closed tab, a dead battery, or a lunch break mid-tournament round doesn't lose the score — reopen the page and the match is exactly where you left it. It stays on this device; nothing is uploaded.
+
+Q: How do secondary objectives work?
+A: Type each player's secondaries in as free text — whatever your mission pack or scenario calls them — and update their points as you score. Each secondary's points feed straight into that player's total alongside the per-round primary scores.
+
+Q: Is this score tracker free?
+A: Yes — free, no ads, no signup, and it runs entirely in your browser. The score stays on your own device.
+
+### Random Table Roller
+URL: https://writing.builtbyjoshstudio.com/tabletop/random-table-roller/
+
+Q: What format can I paste tables in?
+A: Almost anything line-based. Plain lines get auto-numbered in order (twenty lines becomes a d20 table). Lines that start with a number ('7: a broken cart') keep that number, and ranges ('01-05: nothing happens') become weighted entries — the wider the range, the more likely the result. You can mix all three styles in one paste. Percentile numbering works too: 00 counts as 100 (as in 96-00), a d10's 0 counts as 10, and a table that counts from zero (00-09 through 90-99) moves up one so every entry keeps its odds.
+
+Q: How do weighted entries work?
+A: The roller rolls a die as big as your table's highest number and finds the entry whose range covers the roll. An entry spanning 1-5 is five times likelier than one covering a single number. If your ranges leave gaps, a roll landing in a gap says so honestly instead of pretending.
+
+Q: Where are my tables stored, and can I share them?
+A: Tables live in your browser's local storage — no account, nothing uploaded. The export button turns a table into plain numbered text you can save, send to a friend, or paste right back in on another device.
+
+Q: Is this table roller free?
+A: Yes — free, no ads, no signup, and it runs entirely in your browser. Your tables stay on your own device.
+
+### Fantasy Character Name Generator
+URL: https://writing.builtbyjoshstudio.com/tabletop/character-name-generator/
+
+Q: Are these names from any published game or setting?
+A: No. Every name is assembled on the spot from invented syllable pools written for this tool — nothing is drawn from any publisher's setting, novel, or name list. If a generated name resembles an existing character, it's coincidence.
+
+Q: Can I use the generated names in my campaign or published work?
+A: Yes. The names are procedurally generated original combinations — use them freely at your table or in your own writing.
+
+Q: Is this name generator free?
+A: Yes — free, no ads, no signup, and it runs entirely in your browser. Your kept names are stored only on your own device.
+
+### NPC Generator
+URL: https://writing.builtbyjoshstudio.com/tabletop/npc-generator/
+
+Q: Does this work with D&D, Pathfinder, or other systems?
+A: Yes — the NPCs are system-free: no stats, no rules text, just character. They drop into D&D, Pathfinder, Call of Cthulhu, or any homebrew game unchanged. Game names are mentioned here only to describe compatibility.
+
+Q: What does "Add to Session Notes" do?
+A: It saves the generated NPC's name and description line into the NPC log of the Session Notes tool on this site — both tools store data in the same browser, so nothing is uploaded anywhere. Open Session Notes afterward and the NPC is waiting in the log.
+
+Q: Is this NPC generator free?
+A: Yes — free, no ads, no signup, and it runs entirely in your browser. Kept NPCs are stored only on your own device.
+
+### Tavern Generator
+URL: https://writing.builtbyjoshstudio.com/tabletop/tavern-generator/
+
+Q: Are these tavern names and rumors from published adventures?
+A: No — every name, patron, rumor, and menu line is original invented content written for this generator. Nothing is drawn from any publisher's adventures or settings, so nothing will collide with your campaign's canon.
+
+Q: Can I keep a tavern for my campaign?
+A: Yes — hit Keep and the full tavern (name to menu) is saved in your browser's keep list until you clear it. Pair it with the Session Notes tool to give it a permanent home in your campaign log.
+
+Q: Is this tavern generator free?
+A: Yes — free, no ads, no signup, and it runs entirely in your browser. Kept taverns are stored only on your own device.
+
+### Plot Hook Generator
+URL: https://writing.builtbyjoshstudio.com/tabletop/plot-hook-generator/
+
+Q: Are these hooks from published adventures?
+A: No — every hook and twist is original invented content written for this generator. If one resembles a published adventure, that's coincidence; the combinations are assembled randomly in your browser.
+
+Q: How should I use the twist line?
+A: However your table likes. Reveal it mid-session, hold it for the finale, or discard it and let the hook play straight — the twist is a suggestion for where the story bends, not a requirement.
+
+Q: Is this plot hook generator free?
+A: Yes — free, no ads, no signup, and it runs entirely in your browser. Kept hooks are stored only on your own device.
+
+### Loot Generator
+URL: https://writing.builtbyjoshstudio.com/tabletop/loot-generator/
+
+Q: Why doesn't the loot have stats or prices?
+A: Deliberately — every table and system prices treasure differently, and rules text belongs to your rulebook. The generator handles description, texture, and history; you assign the mechanics your game needs, if any.
+
+Q: Is this loot from any published game's treasure tables?
+A: No — every object, detail, and history line is original invented content written for this generator. Use anything it produces freely at your table.
+
+Q: Is this loot generator free?
+A: Yes — free, no ads, no signup, and it runs entirely in your browser. Kept loot is stored only on your own device.
+
+### Free Tabletop RPG Tools (Blog Guide)
+URL: https://writing.builtbyjoshstudio.com/blog/free-tabletop-rpg-tools/
+
+Q: Do these tabletop RPG tools work with systems other than D&D?
+A: Yes. Every tool on the tabletop hub is system-agnostic — names, initiative, hit points, rounds, conditions, dice notation, and campaign notes work for D&D, Pathfinder, Call of Cthulhu, wargames, or homebrew systems without locking you into a ruleset.
+
+Q: Where is my encounter, roll history, or campaign journal saved?
+A: Everything stays in your browser's local storage on your own device — nothing is uploaded to a server. Session Notes also exports to Markdown (.md) and full .json backups, and Random Table Roller exports tables as .txt.
+
+Q: Do I need an account or subscription to use the tools?
+A: No. Every tabletop tool is free, ad-free, and requires no signup or email address.
+
+Q: Are the dice rolls and random table rolls unbiased?
+A: Yes. Rolls use your browser's cryptographically secure random number generator when available with an unbiased mapping across faces, so every outcome is independent and unweighted.
