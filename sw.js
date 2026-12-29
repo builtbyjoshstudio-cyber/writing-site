@@ -29,7 +29,7 @@
    ========================================================= */
 (function () {
   'use strict';
-  var CACHE_VERSION = '9d99aa995ae2';
+  var CACHE_VERSION = 'd63c6bc07191';
   var PAGES = 'jsw-pages-' + CACHE_VERSION;
   var ASSETS = 'jsw-assets-' + CACHE_VERSION;
 
@@ -61,7 +61,7 @@
       "/assets/icons/icon-192.png",
       "/css/pages/home.css?v=8a25d1c160",
       "/tabletop/kinetic.js?v=ffe4b73997",
-      "/js/ga4-events.js?v=0291463b1f",
+      "/js/ga4-events.js?v=48d8e34a22",
       "/images/books/thumbs/overlayed-echoes-cover-600.webp",
       "/images/books/thumbs/overlayed-echoes-cover-600.jpg",
       "/images/books/thumbs/overlayed-echoes-cover-200.webp",
